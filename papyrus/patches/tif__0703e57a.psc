@@ -6,14 +6,11 @@ Scriptname TIF__0703E57A Extends TopicInfo Hidden
 Function Fragment_0(ObjectReference akSpeakerRef)
 Actor akSpeaker = akSpeakerRef as Actor
 ;BEGIN CODE
-Debug.Notification(akSpeaker.GetBaseObject().GetName() + " slaps your ass hard as you walk by")
-Debug.SendAnimationEvent(akSpeaker, "IdleTake")
-Utility.Wait(0.1)
-_SLS_AssSlapMarker.Play(PlayerRef)
-Utility.Wait(0.1)
-_SLS_AssSlapGruntMarker.Play(PlayerRef)
-(Game.GetFormFromFile(0x0F37A1, "SL Survival.esp") as _SLS_Trauma).AddSpankTrauma(PlayerRef) ; integration patch: leave a mark
-(Game.GetFormFromFile(0x07EF9A, "SL Survival.esp") as _SLS_InterfaceDeviousFollowers).DecResistWithSeverity(Amount = 1.0, DoNotify = true, Severity = "0")
+If _SLS_SlapAnim.SlapFromLine(akSpeaker, PlayerRef, 3.0) ; integration patch: a real slap clip; he has to get to her side first
+	Debug.Notification(akSpeaker.GetBaseObject().GetName() + " slaps your ass hard as you walk by")
+	(Game.GetFormFromFile(0x0F37A1, "SL Survival.esp") as _SLS_Trauma).AddSpankTrauma(PlayerRef) ; integration patch: leave a mark
+	(Game.GetFormFromFile(0x07EF9A, "SL Survival.esp") as _SLS_InterfaceDeviousFollowers).DecResistWithSeverity(Amount = 1.0, DoNotify = true, Severity = "0")
+EndIf
 ;END CODE
 EndFunction
 ;END FRAGMENT

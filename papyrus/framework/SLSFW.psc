@@ -81,6 +81,29 @@ Actor[] Function GetFollowers(Quest akFollowerQuest, Faction akExclude1, Faction
 ; gender inequality on the player as permanent stat modifiers instead of red magic effects; True takes them off and keeps them off
 Function InequalitySuspend(Bool abSuspend) global native
 
+; ---- ass slap (0.9.7, _SLS_SlapAnim) ------------------------------------------------------------------------------------
+
+; walking, running or holding a movement key
+Bool Function IsPlayerMoving() global native
+; ragdolled or getting up
+Bool Function IsPlayerKnockedDown() global native
+; a 0.6 s jerk of the upper body over whatever she is doing; legs, movement and controls are not touched
+Function SlapFlinch() global native
+; for this many seconds any movement input ends the reaction clip at once
+Function SlapWatchReaction(Float afSeconds) global native
+; 0.9.8: the attacker's way to the player's side, always 4 elements: [0] where he is now (0 out of reach or in front of her,
+; 1 beside or behind her, 2 on the spot of the paired clips), [1] and [2] the next step to send him to with
+; KeepOffsetFromActor (X, Y), [3] the distance between them
+Float[] Function SlapRoute(Actor akSpeaker) global native
+; 0.9.8: the player is on the move within afReach units of him and will be past him by the time a slap lands
+Bool Function SlapPassing(Actor akSpeaker, Float afReach) global native
+; 0.9.8: the last correction, no faster than a step: onto the spot, facing the way she does, or only a turn towards her.
+; Returns the seconds it takes
+Float Function SlapGlide(Actor akSpeaker, Bool abToSpot) global native
+; 0.9.9: both again for the frontal slap: the spot is in front of her and he faces her; place 1 = within reach, not behind her
+Float[] Function SlapRouteFront(Actor akSpeaker) global native
+Float Function SlapGlideFront(Actor akSpeaker, Bool abToSpot) global native
+
 ; ---- Diary of Mine (SLS's Paradise Halls checks) -----------------------------------------------------------------------
 
 ; a Diary of Mine slave: the player's (DOMPlayerSlaveFaction) or another slaver's (DOMNotPlayerSlaveFaction)

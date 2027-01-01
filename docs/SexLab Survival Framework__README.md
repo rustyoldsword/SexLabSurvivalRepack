@@ -1,4 +1,4 @@
-# SexLab Survival Framework 0.9.6
+# SexLab Survival Framework 0.9.9
 
 Native core of the SexLab Survival Repack. It moves the checks SLS runs in Papyrus on every walk, equip,
 item, menu and hit into an SKSE plugin, and calls the SLS script only when something actually happens.
@@ -24,6 +24,30 @@ SLS says so on game load.
   4. Draw a weapon in town without a weapon licence: the guard warning still comes.
 - **Remove:** it cannot be switched off on its own any more; it goes with the repack. The framework keeps nothing in
   the save.
+
+## Version 0.9.9 — breast slap
+
+- `SlapRouteFront`, `SlapGlideFront`: the NPC walks around to face her and slaps from the front with the same clip.
+
+## Version 0.9.8 — no more teleporting slap
+
+- An NPC who slaps the heroine no longer jumps behind her: he runs around her to her left side and slaps from there.
+  Turning towards her is smooth too.
+- If he cannot get past her in time, he slaps from beside or behind her; from the front he gives up, and then there is
+  no mark and no resistance loss either.
+- No animation changed: Pandora / FNIS / Nemesis does not have to run again.
+
+## Version 0.9.7 — ass slap
+
+- NPCs who slap the heroine now play a real slap (`SLS_SlapAttacker`) instead of the "take an item" gesture; the sound
+  is timed to the hand.
+- Standing still, she plays the matching reaction (`SLS_SlapVictim`); touching a movement key ends it at once.
+- Walking or running, only her upper body jerks (XPMSSE skeleton): speed, legs and controls are not affected.
+- Lines that promise a slap (guards, licence collector, "proximity spanks") work without Spank That Ass: the speaker
+  walks up and slaps. Proximity spanks are on by default (guards and men, naked or in a bikini, every 10 seconds);
+  MCM or SKSE menu, Misogyny & Inequality.
+- Run Pandora (or FNIS / Nemesis) after updating: two animations were added.
+- Slap animations by Baka (Baka Motion Data Pack).
 
 ## Version 0.9.6 — the SKSE menu redesigned (SexLab Survival Repack Beta 1.1)
 

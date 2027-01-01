@@ -7,12 +7,15 @@ Function Fragment_2(ObjectReference akSpeakerRef)
 Actor akSpeaker = akSpeakerRef as Actor
 ;BEGIN CODE
 Utility.Wait(3.0)
-Debug.SendAnimationEvent(akSpeaker, "IdleTake")
 Actor Player = Game.GetPlayer() ; integration patch: the PlayerRef property is not filled on this INFO, so sounds and the mark went to None
-_SLS_AssSlapMarker.Play(Player)
-Utility.Wait(0.1)
-_SLS_AssSlapGruntMarker.Play(Player)
-(Game.GetFormFromFile(0x0F37A1, "SL Survival.esp") as _SLS_Trauma).AddSpankTrauma(Player) ; integration patch: leave a mark
+Int Ticks = 0
+While UI.IsMenuOpen("Dialogue Menu") && Ticks < 100 ; integration patch: he can walk around her only when the talk is over
+	Utility.Wait(0.1)
+	Ticks += 1
+EndWhile
+If _SLS_SlapAnim.SlapFromLine(akSpeaker, Player, 4.0) ; integration patch: a real slap clip
+	(Game.GetFormFromFile(0x0F37A1, "SL Survival.esp") as _SLS_Trauma).AddSpankTrauma(Player) ; integration patch: leave a mark
+EndIf
 ;END CODE
 EndFunction
 ;END FRAGMENT

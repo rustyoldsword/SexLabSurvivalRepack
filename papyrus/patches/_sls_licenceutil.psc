@@ -14,6 +14,7 @@ EndEvent
 
 Function PlayerLoadsGame()
 	LicNameMaintenance()
+	UpdateConfiscatedItems()
 EndFunction
 
 Event OnUpdateGameTime()
@@ -1369,6 +1370,7 @@ Function BeginConfiscateWeapons(ObjectReference akTarget)
 		i -= 1
 		ConfiscateWeapons(StorageUtil.FormListGet(akTarget, "_SLS_LicenceSearchContainers", i) as ObjectReference)
 	EndWhile
+	UpdateConfiscatedItems()
 EndFunction
 
 Function ConfiscateWeapons(ObjectReference akTarget)
@@ -1394,6 +1396,7 @@ Function BeginConfiscateArmors(ObjectReference akTarget)
 		i -= 1
 		ConfiscateArmors(StorageUtil.FormListGet(akTarget, "_SLS_LicenceSearchContainers", i) as ObjectReference)
 	EndWhile
+	UpdateConfiscatedItems()
 EndFunction
 
 Function ConfiscateArmors(ObjectReference akTarget)
@@ -1430,6 +1433,7 @@ Function ConfiscateWornFullArmors(Actor akTarget)
 			EndIf
 		EndIf
 	EndWhile
+	UpdateConfiscatedItems()
 EndFunction
 
 Function BeginConfiscateMagicItems(ObjectReference akTarget)
@@ -1439,6 +1443,7 @@ Function BeginConfiscateMagicItems(ObjectReference akTarget)
 		i -= 1
 		ConfiscateMagicItems(StorageUtil.FormListGet(akTarget, "_SLS_LicenceSearchContainers", i) as ObjectReference)
 	EndWhile
+	UpdateConfiscatedItems()
 EndFunction
 
 Function ConfiscateMagicItems(ObjectReference akTarget)
@@ -1479,6 +1484,7 @@ Function BeginConfiscateNonBikiniArmors(ObjectReference akTarget)
 		i -= 1
 		ConfiscateNonBikiniArmors(StorageUtil.FormListGet(akTarget, "_SLS_LicenceSearchContainers", i) as ObjectReference)
 	EndWhile
+	UpdateConfiscatedItems()
 EndFunction
 
 Function ConfiscateNonBikiniArmors(ObjectReference akTarget)
@@ -1522,6 +1528,7 @@ Function ConfiscateClothes(ObjectReference akTarget)
 			EndIf
 		EndIf
 	EndWhile
+	UpdateConfiscatedItems()
 EndFunction
 
 Function GateCheckLicenceExpiredRemove(Actor Inspector = None)
@@ -1722,9 +1729,15 @@ Function RecoverObjects(Actor akSpeaker)
 			;Debug.Messagebox("Faction: " + ShopFaction + "\nIsIn: " + akSpeaker.IsInFaction(ShopFaction))
 			;akSpeaker.RemoveFromFaction(ShopFaction)
 		Else
+			RegisterForMenu("ContainerMenu") ; the player empties the chest there, see OnMenuClose
 			Chest.Activate(PlayerRef)
 		EndIf
 	EndIf
+EndFunction
+
+; "I need to recover my confiscated items." is offered only while one of the chests holds something
+Function UpdateConfiscatedItems()
+	HasConfiscatedItems = _SLS_LicenceConfiscationsWeapons.GetNumItems() > 0 || _SLS_LicenceConfiscationsArmors.GetNumItems() > 0 || _SLS_LicenceConfiscationsClothes.GetNumItems() > 0 || _SLS_LicenceConfiscationsMagic.GetNumItems() > 0
 EndFunction
 
 Function BuildBuyBackPerkArray()
@@ -2053,6 +2066,7 @@ Function ScanForClothes(ObjectReference Follower)
 			EndIf
 		EndIf
 	EndWhile
+	UpdateConfiscatedItems()
 EndFunction
 
 ObjectReference UnhappyNakedFollower
@@ -2105,6 +2119,11 @@ Function ProcAllFollowers(Bool MustBeLoaded)
 EndFunction
 
 Event OnMenuClose(String MenuName)
+	If MenuName == "ContainerMenu"
+		UnRegisterForMenu("ContainerMenu")
+		UpdateConfiscatedItems()
+		Return
+	EndIf
 	If UnhappyNakedFollower
 		;Debug.Messagebox("Doing it")
 		;While _SLS_LicenceForceGreetQuest.IsRunning()
@@ -2124,6 +2143,7 @@ Function ConfiscateFollowerAllLics(ObjectReference Follower)
 	Else
 		ConfiscateFollowerPartyLicenceStyle(Follower)
 	EndIf
+	UpdateConfiscatedItems()
 EndFunction
 
 Function ConfiscateFollowerPlayerLicenceStyle(ObjectReference Follower)
@@ -3312,6 +3332,7 @@ Bool Property LicenceIntroDone = false Auto Hidden Conditional
 Bool Property IsCollared = false Auto Hidden Conditional
 Bool Property HasOutstandingFines = false Auto Hidden Conditional
 Bool Property RequestedContainerHasItems = false Auto Hidden Conditional
+Bool Property HasConfiscatedItems = false Auto Hidden Conditional ; any confiscation chest holds items
 Bool Property ActIsInSlaverunFreeTown = false Auto Hidden Conditional ; Triggered licence activator is NOT in a slaverun enslaved town
 Bool Property LicBikiniEnable = true Auto Hidden Conditional
 Bool Property LicMagicEnable = true Auto Hidden Conditional ; Enable/disable the magic licence

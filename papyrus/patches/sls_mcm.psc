@@ -1201,12 +1201,12 @@ event OnPageReset(string page)
 		AddEmptyOption()
 
 	ElseIf(page == "$SLS_pMisogynyInequality")
-		Int StaInstalledFlag = OPTION_FLAG_DISABLED
+		Int StaInstalledFlag = OPTION_FLAG_DISABLED ; integration patch: only the comment needs STA, SLS has its own slap now
 		Int ProxSpankOptionsFlag = OPTION_FLAG_DISABLED
-		If Game.GetModByName("Spank That Ass.esp") != 255
-			StaInstalledFlag = OPTION_FLAG_NONE
-			If ProxSpankNpcType != 5
-				ProxSpankOptionsFlag = OPTION_FLAG_NONE
+		If ProxSpankNpcType != 5
+			ProxSpankOptionsFlag = OPTION_FLAG_NONE
+			If Game.GetModByName("Spank That Ass.esp") != 255
+				StaInstalledFlag = OPTION_FLAG_NONE
 			EndIf
 		EndIf
 
@@ -1233,7 +1233,7 @@ event OnPageReset(string page)
 		ProxSpankNpcDB = AddMenuOption("$SLS_ProxSpankNpcDB", ProxSpankNpcList[ProxSpankNpcType], StaInstalledFlag)
 		ProxSpankCoverDB = AddMenuOption("$SLS_ProxSpankCoverDB", ProxSpankRequiredCoverList[_SLS_ProxSpankRequiredCover.GetValueInt()], ProxSpankOptionsFlag)
 		ProxSpankCooloffOID_S = AddSliderOption("$SLS_ProxSpankCooloff", ProxSpankCooloff, "$SLS_Seconds0", ProxSpankOptionsFlag)
-		ProxSpankCommentOID = AddToggleOption("$SLS_ProxSpankComment", Util.ProxSpankComment, ProxSpankOptionsFlag)
+		ProxSpankCommentOID = AddToggleOption("$SLS_ProxSpankComment", Util.ProxSpankComment, StaInstalledFlag)
 		AddEmptyOption()
 		
 		AddHeaderOption("$SLS_hGuardBehaviour")
@@ -9215,11 +9215,7 @@ Function ToggleProxSpank()
 	_SLS_HelloSpankMenQuest.Stop()
 	_SLS_HelloSpankWomenQuest.Stop()
 	
-	If Game.GetModByName("Spank That Ass.esp") == 255
-		ProxSpankNpcType = 5
-	EndIf
-	
-	If ProxSpankNpcType == 0
+	If ProxSpankNpcType == 0 ; integration patch: works without Spank That Ass (SpankByNpc)
 		_SLS_HelloSpankGuardsQuest.Start()
 	ElseIf ProxSpankNpcType == 1
 		_SLS_HelloSpankGuardsAndMenQuest.Start()

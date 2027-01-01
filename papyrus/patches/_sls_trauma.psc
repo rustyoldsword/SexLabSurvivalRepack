@@ -355,11 +355,11 @@ EndFunction
 
 Function UnSetupActor(Actor akActor)
 	UnregisterForAnimationEvent(akActor,  "getupstart")
+	RemoveActorFromSystem(akActor, EmptyAlias = true) ; first: it takes the marks off the body by this list
 	StorageUtil.StringListClear(akActor, "_SLS_TexListAvailable")
 	StorageUtil.StringListClear(akActor, "_SLS_ActiveTraumas")
 	StorageUtil.FloatListClear(akActor, "_SLS_ActiveTraumasBeginTimes")
 	StorageUtil.UnSetFloatValue(akActor, "_SLS_LastTrauma")
-	RemoveActorFromSystem(akActor, EmptyAlias = true)
 EndFunction
 
 Function RemoveActorFromSystem(Actor akActor, Bool EmptyAlias = false)
@@ -403,6 +403,49 @@ EndFunction
 ; Integration patch: "Survival Ass Slapping" leaves a fading spank mark: a UBE hand-print overlay on women (the spanked
 ; pack, "Body - Spanked N (F)"), the trauma pack's Left/Right Spank on men. Repeating a mark refreshes it instead of stacking.
 Function AddSpankTrauma(Actor akActor)
+	AddSlapMark(akActor, false)
+EndFunction
+
+; 2026-12-30: the mark of a slap on the breasts, women only. The tattoo entry "Body - Spanked Breasts (F) [Body]" of the pack
+; "SL Survival Spanked" points at the texture Chains of Dominion puts on slaves (DoMSlap\spank_boobs_light.dds, 3BA and UBE).
+; One layer of it is too faint to see, so a second entry "... Breasts 2 (F) [Body]" lays the same texture over the first. Only
+; the first is in _SLS_ActiveTraumas (one wound against TraumaCountMax); the second is put on, faded and removed along with it.
+Function AddBreastSlapTrauma(Actor akActor)
+	If akActor && akActor.GetLeveledActorBase().GetSex() == 1 && Util.UseSlaveTats() && MiscUtil.FileExists("data/textures/actors/character/slavetats/SL Survival Spanked.json")
+		If _SLS_IntSlavetats.EnsureKnown("SL Survival", "Body - Spanked Breasts (F) [Body]")
+			Bool SecondKnown = _SLS_IntSlavetats.EnsureKnown("SL Survival", "Body - Spanked Breasts 2 (F) [Body]")
+			AddSlapMark(akActor, true)
+			If SecondKnown && StorageUtil.StringListFind(akActor, "_SLS_ActiveTraumas", "Body - Spanked Breasts (F).dds") != -1 && !_SLS_IntSlavetats.HasTattoo(akActor, "SL Survival", "Body - Spanked Breasts 2 (F) [Body]")
+				_SLS_IntSlavetats.AddTattoo(akActor, "SL Survival", "Body - Spanked Breasts 2 (F) [Body]", MarkAlpha("Body - Spanked Breasts (F).dds", StartingAlpha)) ; no free slot: one layer it is
+			EndIf
+			Utility.Wait(1.0) ; SlaveTats has put it on by now: say what is really on the body
+			TraceBreastLayer(akActor, "Body - Spanked Breasts (F) [Body]")
+			TraceBreastLayer(akActor, "Body - Spanked Breasts 2 (F) [Body]")
+		EndIf
+	EndIf
+EndFunction
+
+Function TraceBreastLayer(Actor akActor, String Name)
+	Int Slot = _SLS_IntSlavetats.GetTattooSlot(akActor, "SL Survival", Name)
+	If Slot == -1
+		Debug.Trace("_SLS_: breast mark: " + Name + " is not on")
+		Return
+	EndIf
+	String Node = "Body [ovl" + Slot + "]"
+	Debug.Trace("_SLS_: breast mark on " + Node + ": " + NiOverride.GetNodeOverrideString(akActor, true, Node, 9, 0) + ", alpha " + NiOverride.GetNodeOverrideFloat(akActor, true, Node, 8, -1) + ", race " + MiscUtil.GetActorRaceEditorID(akActor))
+EndFunction
+
+; false: that entry is not on the actor
+Bool Function SetBreastLayerAlpha(Actor akActor, String Name, Float Alpha)
+	Int Slot = _SLS_IntSlavetats.GetTattooSlot(akActor, "SL Survival", Name)
+	If Slot == -1
+		Return false
+	EndIf
+	NiOverride.AddNodeOverrideFloat(akActor, true, "Body [ovl" + Slot + "]", 8, -1, Alpha, true)
+	Return true
+EndFunction
+
+Function AddSlapMark(Actor akActor, Bool abBreasts)
 	If !TraumaEnable || !akActor || StorageUtil.FormListFind(Self, "_SLS_ActorWipList", akActor) != -1
 		Return
 	EndIf
@@ -416,7 +459,9 @@ Function AddSpankTrauma(Actor akActor)
 	Int TraumaCountMax = PlayerTraumaCountMax
 	; hand-print marks of the optional SlaveTats pack "SL Survival Spanked", three variants; the same variant again
 	; refreshes it. Without SlaveTats or that pack, women get the trauma pack's Left/Right Spank like men.
-	If akActor.GetLeveledActorBase().GetSex() == 1
+	If abBreasts
+		Texture = "Body - Spanked Breasts (F).dds"
+	ElseIf akActor.GetLeveledActorBase().GetSex() == 1
 		If Util.UseSlaveTats() && MiscUtil.FileExists("data/textures/actors/character/slavetats/SL Survival Spanked.json")
 			Texture = "Body - Spanked " + Utility.RandomInt(1, 3) + " (F).dds"
 		Else
@@ -497,15 +542,13 @@ Function DumpInfo(Actor akActor, String Trauma = "N/A")
 		i += 1
 	EndWhile
 
-	UIListMenu ListMenu = UIExtensions.GetMenu("UIListMenu") as UIListMenu
+	; log only: the original opened this dump as a list menu in the middle of a fight
 	i = 0
 	While i < StorageUtil.StringListCount(Self, "_SLS_TempLog")
 		Debug.Trace("_SLS_: Trauma: " + StorageUtil.StringListGet(Self, "_SLS_TempLog", i))
-		ListMenu.AddEntryItem(StorageUtil.StringListGet(Self, "_SLS_TempLog", i))
 		i += 1
 	EndWhile
 	StorageUtil.StringListClear(Self, "_SLS_TempLog")
-	ListMenu.OpenMenu()
 EndFunction
 
 Int Function RemoveTraumaAtIndex(Actor akActor, Int Index)
@@ -553,10 +596,18 @@ Int Function BeginAddOverlay(Actor akActor, String Texture, Int TraumaCountMax)
 	EndIf
 
 	If Slot > -1
-		Return Util.BeginOverlay(akActor, Alpha = StartingAlpha, TextureToApply = "\\SL Survival\\BattleWounds\\" + Gender + "\\" + AreaFolder + "\\" + Texture, Area = AreaFolder, SlotToUse = Slot)
+		Return Util.BeginOverlay(akActor, Alpha = MarkAlpha(Texture, StartingAlpha), TextureToApply = "\\SL Survival\\BattleWounds\\" + Gender + "\\" + AreaFolder + "\\" + Texture, Area = AreaFolder, SlotToUse = Slot)
 	EndIf
 	Debug.Trace("_SLS_: BeginAddOverlay(): Could not locate an empty slot in area: " + AreaFolder + " on actor: " + akActor.GetLeveledActorBase().GetName() + " - " + akActor)
 	Return -1
+EndFunction
+
+; the breast mark lies in two layers: at 1.0 each it shouts next to the hand prints, so each stops at half (owner, 2026-12-30)
+Float Function MarkAlpha(String Texture, Float Alpha)
+	If StringUtil.Find(Texture, "Spanked Breasts") != -1 && Alpha > 0.5
+		Alpha = 0.5
+	EndIf
+	Return Alpha
 EndFunction
 
 Int Function BeginRemoveOverlay(Actor akActor, String Texture)
@@ -565,6 +616,9 @@ Int Function BeginRemoveOverlay(Actor akActor, String Texture)
 		Gender = "Male"
 	EndIf
 	String AreaFolder = GetTextureArea(akActor, Gender, Texture)
+	If Texture == "Body - Spanked Breasts (F).dds" && Util.UseSlaveTats() && _SLS_IntSlavetats.HasTattoo(akActor, "SL Survival", "Body - Spanked Breasts 2 (F) [Body]")
+		_SLS_IntSlavetats.RemoveTattoo(akActor, "SL Survival", "Body - Spanked Breasts 2 (F) [Body]")
+	EndIf
 
 	Return Util.RemoveOverlay(akActor, "\\SL Survival\\BattleWounds\\" + Gender + "\\" + AreaFolder + "\\" + Texture, Area = AreaFolder)
 EndFunction
@@ -615,7 +669,13 @@ Function UpdateAlpha(Actor akActor, String Gender, String[] FaceTexList, String 
 		If FaceTexList.Find(Texture) > -1
 			AreaFolder = "Face"
 		EndIf
-		Util.UpdateAlpha(akActor, Alpha, "\\SL Survival\\BattleWounds\\" + Gender + "\\" + AreaFolder + "\\" + Texture, AreaFolder)
+		If Texture == "Body - Spanked Breasts (F).dds" && Util.UseSlaveTats()
+			SetBreastLayerAlpha(akActor, "Body - Spanked Breasts 2 (F) [Body]", MarkAlpha(Texture, Alpha))
+			If SetBreastLayerAlpha(akActor, "Body - Spanked Breasts (F) [Body]", MarkAlpha(Texture, Alpha)) ; both share a file: by name, not by path
+				Return
+			EndIf
+		EndIf
+		Util.UpdateAlpha(akActor, MarkAlpha(Texture, Alpha), "\\SL Survival\\BattleWounds\\" + Gender + "\\" + AreaFolder + "\\" + Texture, AreaFolder)
 	EndIf
 EndFunction
 

@@ -15,6 +15,7 @@
 #include "Session.h"
 #include "SlsMenu.h"
 #include "SteepFall.h"
+#include "Slap.h"
 #include "Swim.h"
 
 namespace
@@ -74,6 +75,7 @@ namespace
 						Scheduler::Add(MagicCurse::Tick);
 					}
 					Swim::Load();
+					Slap::Load();
 					Scheduler::Add(Swim::Tick);
 					SlsMenu::Load();
 					Scheduler::Add(SlsMenu::Tick);
@@ -92,6 +94,7 @@ namespace
 			// monitors are re-armed by their scripts (OnPlayerLoadGame / Begin) for the save being entered
 			Session::OnPreLoad();
 			SteepFall::Reset();
+			Slap::Reset();
 			break;
 		case SKSE::MessagingInterface::kNewGame:
 			Session::OnNewGame();

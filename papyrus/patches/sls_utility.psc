@@ -838,6 +838,10 @@ Int Function BeginOverlay(Actor akTarget, Float Alpha, String TextureToApply, St
 		Debug.Trace("_SLS_: Applied SlaveTats overlay " + TatName(TextureToApply, Area) + " to " + akTarget.GetBaseObject().GetName())
 		Return 0
 	EndIf
+	If StringUtil.Find(TextureToApply, "Spanked ") != -1 ; these marks exist as tattoos only: no such file here, the skin would turn purple
+		Debug.Trace("_SLS_: SlaveTats refused " + TatName(TextureToApply, Area) + ", no mark")
+		Return -1
+	EndIf
 	Bool Gender = akTarget.GetLeveledActorBase().GetSex() as Bool
 	Debug.Trace("_SLS_: Applying overlay " + TextureToApply + " to " + akTarget.GetBaseObject().GetName())
 	Return ReadyOverlay(akTarget, Gender, Area, SlotToUse, TextureToApply, Alpha)
@@ -999,7 +1003,9 @@ Int Function GetOverlaySlotByFileName(Actor akTarget, String TextureToUpdate, St
 		FileName = StringUtil.Substring(FileName, Pos + 1)
 		Pos = StringUtil.Find(FileName, "\\")
 	EndWhile
-	If FileName == ""
+	If FileName == "Body - Spanked Breasts (F).dds" ; this tattoo borrows a texture of another name
+		FileName = "spank_boobs_light.dds"
+	ElseIf FileName == ""
 		Return -1
 	EndIf
 	Bool Gender = akTarget.GetLeveledActorBase().GetSex() as Bool
@@ -1202,6 +1208,10 @@ Function SendDoSpecificNpcSpankEvent(Float Timeout, Bool AllowNpcInFurniture, Ac
 			Utility.Wait(0.05)
 		EndWhile
 	EndIf
+	If !Game.IsPluginInstalled("Spank That Ass.esp") ; integration patch 2026-12-22: nobody listens to the STA events without it
+		SpankByNpc(akActor, Timeout)
+		Return
+	EndIf
 	Int SpankEvent = ModEvent.Create("STA_DoNpcSpankSpecific")
 	If (SpankEvent)
 		ModEvent.PushFloat(SpankEvent, Timeout)
@@ -1212,11 +1222,26 @@ Function SendDoSpecificNpcSpankEvent(Float Timeout, Bool AllowNpcInFurniture, Ac
 	EndIf
 EndFunction
 
+; integration patch 2026-12-22: SLS's own slap with everything the bump slap does (sound, mark, resistance loss)
+Function SpankByNpc(Actor akActor, Float Timeout)
+	If _SLS_SlapAnim.RunUpAndSlap(akActor, PlayerRef, Timeout)
+		(Game.GetFormFromFile(0x0F37A1, "SL Survival.esp") as _SLS_Trauma).AddSpankTrauma(PlayerRef)
+		Float Loss = Menu.AssSlapResistLoss * _SLS_CoveringNakedStatus.GetValueInt()
+		If Loss > 0.0
+			Dflow.DecResistWithSeverity(Amount = Loss, DoNotify = false, Severity = "0")
+		EndIf
+	EndIf
+EndFunction
+
 Function SendDoSpecificNpcSpankEventCustom(Float Timeout, Bool AllowNpcInFurniture, Actor akActor, Bool DialogWait = true)
 	If DialogWait
 		While UI.IsMenuOpen("Dialogue Menu")
 			Utility.Wait(0.05)
 		EndWhile
+	EndIf
+	If !Game.IsPluginInstalled("Spank That Ass.esp") ; integration patch 2026-12-22: nobody listens to the STA events without it
+		SpankByNpc(akActor, Timeout)
+		Return
 	EndIf
 	Int SpankEvent = ModEvent.Create("STA_DoNpcSpankSpecific")
 	If (SpankEvent)

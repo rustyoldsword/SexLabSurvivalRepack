@@ -16,8 +16,9 @@ M = os.path.join(ROOT, 'mods')
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 STAGE = os.path.join(HERE, 'stage_flat')
 NAME = 'SexLab Survival Repack'
-VERSION = 'Beta 1.1'  # Beta 1.0 = owner's choice 2026-11-12 (after 3.2 alpha); 1.0.1 = bugfix release 2026-12-13;
-# 1.1 = several fixes (SKSE menu 0.9.5/0.9.6, All In One key) 2026-12-17
+VERSION = 'Beta 1.2'  # Beta 1.0 = owner's choice 2026-11-12 (after 3.2 alpha); 1.0.1 = bugfix release 2026-12-13;
+# 1.1 = several fixes (SKSE menu 0.9.5/0.9.6, All In One key) 2026-12-17; 1.2 = slaps, shame tasks, kennel 2027-01-01
+# (ships the installed SL Survival.esp again)
 BLOCK_SEP = 'SexLab Survival_separator'
 EXCLUDE = {
     'Amputator NG - SL Survival Patch',            # needs Amputator.esm; ships with Amputator Framework Reborn
@@ -37,11 +38,7 @@ OVERRIDE = {'SLS Begging Conditions.esp': os.path.join(ROOT, r'work\SLS_begging\
             'SL Survival - Textures.bsa': os.path.join(M, 'SexLab Survival Repack', 'SL Survival - Textures.bsa.mohidden'),
             # SLS rewrites this list from the MCM in the live game: the release gets a frozen copy without the races of
             # local-only plugins (the live file had gained Far From the Frontier and UBE_AllRace entries)
-            r'SKSE\Plugins\StorageUtilData\SL Survival\RaceLoadSizes.json': os.path.join(HERE, 'release', 'RaceLoadSizes.json'),
-            # Beta 1.1 keeps the Beta 1.0.1 plugin (sha256 f8de1c7e): the USSEP forward written into the installed
-            # SL Survival.esp on 2026-12-17 (work\ussep_forward\tools\patch_sls.py) is untested and not part of 1.1.
-            # Drop this line when a release is meant to ship that change.
-            'SL Survival.esp': os.path.join(HERE, 'release', 'SL Survival.esp')}
+            r'SKSE\Plugins\StorageUtilData\SL Survival\RaceLoadSizes.json': os.path.join(HERE, 'release', 'RaceLoadSizes.json')}
 
 sys.path.insert(0, os.path.join(HERE, 'tools'))
 from pex_scrub import scrub  # noqa: E402
@@ -70,6 +67,42 @@ def skip(rel):
             r.endswith('.mohidden'))  # MO2 hides these from the game: never ship them (the 24 MB old Textures.bsa)
 
 
+KID = 'zzz_sls_bikiniarmor_kid.ini'
+# The mod folder keeps only the sources of recently changed scripts since 2026-12-24. The release ships all of them:
+# mod folder > work\SLS_integration\src > the copy of Beta 1.1, the last one only while the compiled script is unchanged.
+OLD = os.path.join(ROOT, r'work\backups\release_builder_2026-12-24\pruned\SexLab Survival Repack Beta\Scripts\Source')
+OLD_MANIFEST = os.path.join(ROOT, r'work\backups\sls_beta1.1_stage_manifest.json')
+SRC = [os.path.join(ROOT, 'work', *p) for p in (('SLS_integration', 'src'), ('SLSFramework', 'papyrus', 'source'))]
+
+
+def sha(path):
+    return hashlib.sha256(open(path, 'rb').read()).hexdigest()
+
+
+def add_sources():
+    old = {f['path'].lower(): f['sha256'] for f in json.load(open(OLD_MANIFEST, encoding='utf-8'))['files']}
+    src = {f.lower(): os.path.join(d, f) for d in reversed(SRC) for f in os.listdir(d) if f.lower().endswith('.psc')}
+    prev = {f.lower(): f for f in os.listdir(OLD) if f.lower().endswith('.psc')}
+    scripts = os.path.join(STAGE, 'Scripts')
+    out = os.path.join(scripts, 'Source')
+    have = {f.lower() for f in os.listdir(out)}
+    count, missing = [0, 0], []
+    for pex in sorted(f for f in os.listdir(scripts) if f.lower().endswith('.pex')):
+        name = pex[:-4].lower() + '.psc'
+        if name in have:
+            continue
+        unchanged = old.get('scripts\\' + pex.lower()) == sha(os.path.join(scripts, pex))
+        if unchanged and name in prev and old.get('scripts\\source\\' + name) == sha(os.path.join(OLD, prev[name])):
+            shutil.copy2(os.path.join(OLD, prev[name]), out)
+            count[0] += 1
+        elif name in src:
+            shutil.copy2(src[name], out)
+            count[1] += 1
+        else:
+            missing.append(pex)
+    print('sources: %d as in Beta 1.1, %d from SLS_integration; none for %d scripts: %s' % (*count, len(missing), missing[:12]))
+
+
 def block_mods():
     body = open(os.path.join(ROOT, 'profiles', 'Default', 'modlist.txt'), encoding='utf-8').read().splitlines()[1:]
     end = body.index('-' + BLOCK_SEP)
@@ -93,6 +126,9 @@ def main():
         if rel.lower() not in files:
             sys.exit('override target not staged: ' + rel)
         files[rel.lower()] = (rel, src, 'release')
+    # newer KID versions read Data\KeywordItemDistributor, older ones only the Data root: ship the file in both places
+    kid = files['keyworditemdistributor\\zzz_sls_bikiniarmor_kid.ini']
+    files[KID] = ('zzz_SLS_BikiniArmor_KID.ini', kid[1], kid[2])
     # every .seq must match a plugin we ship (Revision Tweaks has its own SGE quest since 2026-10-24)
     plugins = {k for k in files if '\\' not in k and k.endswith(('.esp', '.esm', '.esl'))}
     for k in [k for k in files if k.startswith('seq\\') and k[4:-4] + '.esp' not in plugins]:
@@ -110,6 +146,7 @@ def main():
         mine = pex and (mod in ours or mod == layout.CORE_NAME and layout.is_ours(rel, src))
         if mine and scrub(dst):
             scrubbed += 1
+    add_sources()
     docs = os.path.join(STAGE, 'docs')
     os.makedirs(docs, exist_ok=True)
     shutil.copy2(os.path.join(HERE, 'docs', NAME + '__README.md'), docs)

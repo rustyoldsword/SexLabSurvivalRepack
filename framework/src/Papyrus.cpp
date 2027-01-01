@@ -10,6 +10,7 @@
 #include "LostItems.h"
 #include "Nudity.h"
 #include "Profiler.h"
+#include "Slap.h"
 #include "SteepFall.h"
 #include "Swim.h"
 
@@ -135,6 +136,16 @@ namespace SLSFW::Papyrus
 			Inequality::Suspend(a_suspend);
 		}
 
+		bool IsPlayerMoving(RE::StaticFunctionTag*) { return Slap::IsPlayerMoving(); }
+		bool IsPlayerKnockedDown(RE::StaticFunctionTag*) { return Slap::IsPlayerKnockedDown(); }
+		void SlapFlinch(RE::StaticFunctionTag*) { Slap::Flinch(); }
+		void SlapWatchReaction(RE::StaticFunctionTag*, float a_seconds) { Slap::WatchReaction(a_seconds); }
+		std::vector<float> SlapRoute(RE::StaticFunctionTag*, RE::Actor* a_speaker) { return Slap::Route(a_speaker); }
+		bool SlapPassing(RE::StaticFunctionTag*, RE::Actor* a_speaker, float a_reach) { return Slap::IsPassing(a_speaker, a_reach); }
+		float SlapGlide(RE::StaticFunctionTag*, RE::Actor* a_speaker, bool a_toSpot) { return Slap::GlideTo(a_speaker, a_toSpot); }
+		std::vector<float> SlapRouteFront(RE::StaticFunctionTag*, RE::Actor* a_speaker) { return Slap::Route(a_speaker, true); }
+		float SlapGlideFront(RE::StaticFunctionTag*, RE::Actor* a_speaker, bool a_toSpot) { return Slap::GlideTo(a_speaker, a_toSpot, true); }
+
 		void ProfileReset(RE::StaticFunctionTag*)
 		{
 			Profiler::Reset();
@@ -208,6 +219,15 @@ namespace SLSFW::Papyrus
 		a_vm->RegisterFunction("CountFollowers", kClass, CountFollowers);
 		a_vm->RegisterFunction("GetFollowers", kClass, GetFollowers);
 		a_vm->RegisterFunction("InequalitySuspend", kClass, InequalitySuspend);
+		a_vm->RegisterFunction("IsPlayerMoving", kClass, IsPlayerMoving);
+		a_vm->RegisterFunction("IsPlayerKnockedDown", kClass, IsPlayerKnockedDown);
+		a_vm->RegisterFunction("SlapFlinch", kClass, SlapFlinch);
+		a_vm->RegisterFunction("SlapWatchReaction", kClass, SlapWatchReaction);
+		a_vm->RegisterFunction("SlapRoute", kClass, SlapRoute);
+		a_vm->RegisterFunction("SlapPassing", kClass, SlapPassing);
+		a_vm->RegisterFunction("SlapGlide", kClass, SlapGlide);
+		a_vm->RegisterFunction("SlapRouteFront", kClass, SlapRouteFront);
+		a_vm->RegisterFunction("SlapGlideFront", kClass, SlapGlideFront);
 		Messages::Register(a_vm);
 		logger::info("Papyrus class {} registered (api {})", kClass, kApiVersion);
 		return true;

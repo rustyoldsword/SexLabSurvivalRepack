@@ -1,0 +1,8684 @@
+[
+ {
+  "record_type": "GlobalFloat",
+  "editorid": "_SLSRT_SH_EnableMarket",
+  "ops": [
+   {
+    "field_path": "Data",
+    "value": "1"
+   }
+  ]
+ },
+ {
+  "record_type": "GlobalFloat",
+  "editorid": "_SLSRT_SH_EnableSpank",
+  "ops": [
+   {
+    "field_path": "Data",
+    "value": "1"
+   }
+  ]
+ },
+ {
+  "record_type": "GlobalFloat",
+  "editorid": "_SLSRT_SH_Chance",
+  "ops": [
+   {
+    "field_path": "Data",
+    "value": "50"
+   }
+  ]
+ },
+ {
+  "record_type": "GlobalFloat",
+  "editorid": "_SLSRT_SH_Gap",
+  "ops": [
+   {
+    "field_path": "Data",
+    "value": "48"
+   }
+  ]
+ },
+ {
+  "record_type": "GlobalFloat",
+  "editorid": "_SLSRT_SH_Watchers",
+  "ops": [
+   {
+    "field_path": "Data",
+    "value": "3"
+   }
+  ]
+ },
+ {
+  "record_type": "GlobalFloat",
+  "editorid": "_SLSRT_SH_Hours",
+  "ops": [
+   {
+    "field_path": "Data",
+    "value": "24"
+   }
+  ]
+ },
+ {
+  "record_type": "GlobalFloat",
+  "editorid": "_SLSRT_SH_Offer",
+  "ops": [
+   {
+    "field_path": "Data",
+    "value": "0"
+   }
+  ]
+ },
+ {
+  "record_type": "GlobalFloat",
+  "editorid": "_SLSRT_SH_Task",
+  "ops": [
+   {
+    "field_path": "Data",
+    "value": "0"
+   }
+  ]
+ },
+ {
+  "record_type": "GlobalFloat",
+  "editorid": "_SLSRT_SH_Stage",
+  "ops": [
+   {
+    "field_path": "Data",
+    "value": "0"
+   }
+  ]
+ },
+ {
+  "record_type": "GlobalFloat",
+  "editorid": "_SLSRT_SH_Want",
+  "ops": [
+   {
+    "field_path": "Data",
+    "value": "0"
+   }
+  ]
+ },
+ {
+  "record_type": "GlobalFloat",
+  "editorid": "_SLSRT_SH_GuardOk",
+  "ops": [
+   {
+    "field_path": "Data",
+    "value": "0"
+   }
+  ]
+ },
+ {
+  "record_type": "GlobalFloat",
+  "editorid": "_SLSRT_SH_Quiet",
+  "ops": [
+   {
+    "field_path": "Data",
+    "value": "1"
+   }
+  ]
+ },
+ {
+  "record_type": "Quest",
+  "editorid": "_SLSRT_Shame",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "The Price of Begging"
+   },
+   {
+    "field_path": "Priority",
+    "value": "60"
+   },
+   {
+    "field_path": "Type",
+    "value": "Misc"
+   },
+   {
+    "field_path": "Flags",
+    "value": "StartGameEnabled"
+   },
+   {
+    "field_path": "Aliases",
+    "op": "Add",
+    "compose": {
+     "type": "QuestAlias",
+     "fields": {
+      "ID": "0",
+      "Name": "Giver",
+      "Type": "Reference",
+      "Flags": "Optional, AllowReuseInQuest"
+     }
+    }
+   },
+   {
+    "field_path": "Aliases",
+    "op": "Add",
+    "compose": {
+     "type": "QuestAlias",
+     "fields": {
+      "ID": "1",
+      "Name": "Market",
+      "Type": "Reference",
+      "Flags": "Optional, AllowReuseInQuest"
+     }
+    }
+   },
+   {
+    "field_path": "Aliases",
+    "op": "Add",
+    "compose": {
+     "type": "QuestAlias",
+     "fields": {
+      "ID": "2",
+      "Name": "Guard",
+      "Type": "Reference",
+      "Flags": "Optional, AllowReuseInQuest"
+     }
+    }
+   },
+   {
+    "field_path": "NextAliasID",
+    "value": "3"
+   },
+   {
+    "field_path": "Objectives",
+    "op": "Add",
+    "compose": {
+     "type": "QuestObjective",
+     "fields": {
+      "Index": "10",
+      "DisplayText": "Walk slowly through the whole market, naked and uncovered, in daylight"
+     },
+     "sets": [
+      {
+       "path": "Targets",
+       "verb": "Add",
+       "compose": {
+        "type": "QuestObjectiveTarget",
+        "fields": {
+         "AliasID": "1"
+        }
+       }
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "Objectives",
+    "op": "Add",
+    "compose": {
+     "type": "QuestObjective",
+     "fields": {
+      "Index": "20",
+      "DisplayText": "Beg a guard here to spank you"
+     },
+     "sets": []
+    }
+   },
+   {
+    "field_path": "Objectives",
+    "op": "Add",
+    "compose": {
+     "type": "QuestObjective",
+     "fields": {
+      "Index": "25",
+      "DisplayText": "Thank the guard"
+     },
+     "sets": [
+      {
+       "path": "Targets",
+       "verb": "Add",
+       "compose": {
+        "type": "QuestObjectiveTarget",
+        "fields": {
+         "AliasID": "2"
+        }
+       }
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "Objectives",
+    "op": "Add",
+    "compose": {
+     "type": "QuestObjective",
+     "fields": {
+      "Index": "30",
+      "DisplayText": "Go back for what you were promised"
+     },
+     "sets": [
+      {
+       "path": "Targets",
+       "verb": "Add",
+       "compose": {
+        "type": "QuestObjectiveTarget",
+        "fields": {
+         "AliasID": "0"
+        }
+       }
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "VirtualMachineAdapter",
+    "compose": {
+     "type": "QuestAdapter",
+     "fields": {
+      "Version": "5",
+      "ObjectFormat": "2"
+     },
+     "sets": [
+      {
+       "path": "Scripts",
+       "verb": "Add",
+       "compose": {
+        "type": "ScriptEntry",
+        "fields": {
+         "Name": "_SLSRT_Shame",
+         "Flags": "Local"
+        }
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "record_type": "DialogTopic",
+  "editorid": "_SLSRT_SH_SeeMK",
+  "ops": [
+   {
+    "field_path": "Quest",
+    "value": "@_SLSRT_Shame"
+   },
+   {
+    "field_path": "Subtype",
+    "value": "Custom"
+   },
+   {
+    "field_path": "Category",
+    "value": "Topic"
+   },
+   {
+    "field_path": "Priority",
+    "value": "50"
+   }
+  ]
+ },
+ {
+  "record_type": "DialogTopic",
+  "editorid": "_SLSRT_SH_SeeSP",
+  "ops": [
+   {
+    "field_path": "Quest",
+    "value": "@_SLSRT_Shame"
+   },
+   {
+    "field_path": "Subtype",
+    "value": "Custom"
+   },
+   {
+    "field_path": "Category",
+    "value": "Topic"
+   },
+   {
+    "field_path": "Priority",
+    "value": "50"
+   }
+  ]
+ },
+ {
+  "record_type": "DialogTopic",
+  "editorid": "_SLSRT_SH_Hit",
+  "ops": [
+   {
+    "field_path": "Quest",
+    "value": "@_SLSRT_Shame"
+   },
+   {
+    "field_path": "Subtype",
+    "value": "Custom"
+   },
+   {
+    "field_path": "Category",
+    "value": "Topic"
+   },
+   {
+    "field_path": "Priority",
+    "value": "50"
+   }
+  ]
+ },
+ {
+  "record_type": "DialogTopic",
+  "editorid": "_SLSRT_SH_LaterMK",
+  "ops": [
+   {
+    "field_path": "Quest",
+    "value": "@_SLSRT_Shame"
+   },
+   {
+    "field_path": "Subtype",
+    "value": "Custom"
+   },
+   {
+    "field_path": "Category",
+    "value": "Topic"
+   },
+   {
+    "field_path": "Priority",
+    "value": "50"
+   }
+  ]
+ },
+ {
+  "record_type": "DialogTopic",
+  "editorid": "_SLSRT_SH_LaterSP",
+  "ops": [
+   {
+    "field_path": "Quest",
+    "value": "@_SLSRT_Shame"
+   },
+   {
+    "field_path": "Subtype",
+    "value": "Custom"
+   },
+   {
+    "field_path": "Category",
+    "value": "Topic"
+   },
+   {
+    "field_path": "Priority",
+    "value": "50"
+   }
+  ]
+ },
+ {
+  "record_type": "DialogResponses",
+  "editorid": "_SLSRT_SH_SeeMK_01",
+  "parent": "_SLSRT_SH_SeeMK",
+  "ops": [
+   {
+    "field_path": "Responses",
+    "op": "Add",
+    "compose": {
+     "type": "DialogResponse",
+     "fields": {
+      "Text": "By the Nine, look at that slut! You can see right up her!",
+      "Emotion": "Neutral",
+      "EmotionValue": "50",
+      "ResponseNumber": "1"
+     }
+    }
+   },
+   {
+    "field_path": "Flags.Flags",
+    "value": "Random"
+   },
+   {
+    "field_path": "PreviousDialog",
+    "value": "0"
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "compose": {
+     "type": "ConditionFloat",
+     "fields": {
+      "CompareOperator": "EqualTo",
+      "ComparisonValue": "0"
+     },
+     "sets": [
+      {
+       "path": "Data",
+       "compose": {
+        "type": "IsChildConditionData",
+        "fields": {
+         "RunOnType": "Subject"
+        }
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "record_type": "DialogResponses",
+  "editorid": "_SLSRT_SH_SeeMK_02",
+  "parent": "_SLSRT_SH_SeeMK",
+  "ops": [
+   {
+    "field_path": "Responses",
+    "op": "Add",
+    "compose": {
+     "type": "DialogResponse",
+     "fields": {
+      "Text": "Bend over, whore! You've only shown us half the goods!",
+      "Emotion": "Neutral",
+      "EmotionValue": "50",
+      "ResponseNumber": "1"
+     }
+    }
+   },
+   {
+    "field_path": "Flags.Flags",
+    "value": "Random"
+   },
+   {
+    "field_path": "PreviousDialog",
+    "value": "@_SLSRT_SH_SeeMK_01"
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "compose": {
+     "type": "ConditionFloat",
+     "fields": {
+      "CompareOperator": "EqualTo",
+      "ComparisonValue": "0"
+     },
+     "sets": [
+      {
+       "path": "Data",
+       "compose": {
+        "type": "IsChildConditionData",
+        "fields": {
+         "RunOnType": "Subject"
+        }
+       }
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "compose": {
+     "type": "ConditionFloat",
+     "fields": {
+      "CompareOperator": "EqualTo",
+      "ComparisonValue": "1"
+     },
+     "sets": [
+      {
+       "path": "Data",
+       "compose": {
+        "type": "GetIsSexConditionData",
+        "fields": {
+         "MaleFemaleGender": "Male",
+         "RunOnType": "Subject"
+        }
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "record_type": "DialogResponses",
+  "editorid": "_SLSRT_SH_SeeMK_03",
+  "parent": "_SLSRT_SH_SeeMK",
+  "ops": [
+   {
+    "field_path": "Responses",
+    "op": "Add",
+    "compose": {
+     "type": "DialogResponse",
+     "fields": {
+      "Text": "How much to fuck that one? Nothing? Aye, that sounds about right.",
+      "Emotion": "Neutral",
+      "EmotionValue": "50",
+      "ResponseNumber": "1"
+     }
+    }
+   },
+   {
+    "field_path": "Flags.Flags",
+    "value": "Random"
+   },
+   {
+    "field_path": "PreviousDialog",
+    "value": "@_SLSRT_SH_SeeMK_02"
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "compose": {
+     "type": "ConditionFloat",
+     "fields": {
+      "CompareOperator": "EqualTo",
+      "ComparisonValue": "0"
+     },
+     "sets": [
+      {
+       "path": "Data",
+       "compose": {
+        "type": "IsChildConditionData",
+        "fields": {
+         "RunOnType": "Subject"
+        }
+       }
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "compose": {
+     "type": "ConditionFloat",
+     "fields": {
+      "CompareOperator": "EqualTo",
+      "ComparisonValue": "1"
+     },
+     "sets": [
+      {
+       "path": "Data",
+       "compose": {
+        "type": "GetIsSexConditionData",
+        "fields": {
+         "MaleFemaleGender": "Male",
+         "RunOnType": "Subject"
+        }
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "record_type": "DialogResponses",
+  "editorid": "_SLSRT_SH_SeeMK_04",
+  "parent": "_SLSRT_SH_SeeMK",
+  "ops": [
+   {
+    "field_path": "Responses",
+    "op": "Add",
+    "compose": {
+     "type": "DialogResponse",
+     "fields": {
+      "Text": "Look between her legs. The filthy bitch is dripping.",
+      "Emotion": "Neutral",
+      "EmotionValue": "50",
+      "ResponseNumber": "1"
+     }
+    }
+   },
+   {
+    "field_path": "Flags.Flags",
+    "value": "Random"
+   },
+   {
+    "field_path": "PreviousDialog",
+    "value": "@_SLSRT_SH_SeeMK_03"
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "compose": {
+     "type": "ConditionFloat",
+     "fields": {
+      "CompareOperator": "EqualTo",
+      "ComparisonValue": "0"
+     },
+     "sets": [
+      {
+       "path": "Data",
+       "compose": {
+        "type": "IsChildConditionData",
+        "fields": {
+         "RunOnType": "Subject"
+        }
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "record_type": "DialogResponses",
+  "editorid": "_SLSRT_SH_SeeMK_05",
+  "parent": "_SLSRT_SH_SeeMK",
+  "ops": [
+   {
+    "field_path": "Responses",
+    "op": "Add",
+    "compose": {
+     "type": "DialogResponse",
+     "fields": {
+      "Text": "Filthy whore. Get your stinking cunt away from my cabbages.",
+      "Emotion": "Neutral",
+      "EmotionValue": "50",
+      "ResponseNumber": "1"
+     }
+    }
+   },
+   {
+    "field_path": "Flags.Flags",
+    "value": "Random"
+   },
+   {
+    "field_path": "PreviousDialog",
+    "value": "@_SLSRT_SH_SeeMK_04"
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "compose": {
+     "type": "ConditionFloat",
+     "fields": {
+      "CompareOperator": "EqualTo",
+      "ComparisonValue": "0"
+     },
+     "sets": [
+      {
+       "path": "Data",
+       "compose": {
+        "type": "IsChildConditionData",
+        "fields": {
+         "RunOnType": "Subject"
+        }
+       }
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "compose": {
+     "type": "ConditionFloat",
+     "fields": {
+      "CompareOperator": "EqualTo",
+      "ComparisonValue": "1"
+     },
+     "sets": [
+      {
+       "path": "Data",
+       "compose": {
+        "type": "GetIsSexConditionData",
+        "fields": {
+         "MaleFemaleGender": "Female",
+         "RunOnType": "Subject"
+        }
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "record_type": "DialogResponses",
+  "editorid": "_SLSRT_SH_SeeMK_06",
+  "parent": "_SLSRT_SH_SeeMK",
+  "ops": [
+   {
+    "field_path": "Responses",
+    "op": "Add",
+    "compose": {
+     "type": "DialogResponse",
+     "fields": {
+      "Text": "Hands off your tits, slut! We came here for a show!",
+      "Emotion": "Neutral",
+      "EmotionValue": "50",
+      "ResponseNumber": "1"
+     }
+    }
+   },
+   {
+    "field_path": "Flags.Flags",
+    "value": "Random"
+   },
+   {
+    "field_path": "PreviousDialog",
+    "value": "@_SLSRT_SH_SeeMK_05"
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "compose": {
+     "type": "ConditionFloat",
+     "fields": {
+      "CompareOperator": "EqualTo",
+      "ComparisonValue": "0"
+     },
+     "sets": [
+      {
+       "path": "Data",
+       "compose": {
+        "type": "IsChildConditionData",
+        "fields": {
+         "RunOnType": "Subject"
+        }
+       }
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "compose": {
+     "type": "ConditionFloat",
+     "fields": {
+      "CompareOperator": "EqualTo",
+      "ComparisonValue": "1"
+     },
+     "sets": [
+      {
+       "path": "Data",
+       "compose": {
+        "type": "GetIsSexConditionData",
+        "fields": {
+         "MaleFemaleGender": "Male",
+         "RunOnType": "Subject"
+        }
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "record_type": "DialogResponses",
+  "editorid": "_SLSRT_SH_SeeMK_07",
+  "parent": "_SLSRT_SH_SeeMK",
+  "ops": [
+   {
+    "field_path": "Responses",
+    "op": "Add",
+    "compose": {
+     "type": "DialogResponse",
+     "fields": {
+      "Text": "Keep your eyes off her, husband. You'll catch something just from looking.",
+      "Emotion": "Neutral",
+      "EmotionValue": "50",
+      "ResponseNumber": "1"
+     }
+    }
+   },
+   {
+    "field_path": "Flags.Flags",
+    "value": "Random"
+   },
+   {
+    "field_path": "PreviousDialog",
+    "value": "@_SLSRT_SH_SeeMK_06"
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "compose": {
+     "type": "ConditionFloat",
+     "fields": {
+      "CompareOperator": "EqualTo",
+      "ComparisonValue": "0"
+     },
+     "sets": [
+      {
+       "path": "Data",
+       "compose": {
+        "type": "IsChildConditionData",
+        "fields": {
+         "RunOnType": "Subject"
+        }
+       }
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "compose": {
+     "type": "ConditionFloat",
+     "fields": {
+      "CompareOperator": "EqualTo",
+      "ComparisonValue": "1"
+     },
+     "sets": [
+      {
+       "path": "Data",
+       "compose": {
+        "type": "GetIsSexConditionData",
+        "fields": {
+         "MaleFemaleGender": "Female",
+         "RunOnType": "Subject"
+        }
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "record_type": "DialogResponses",
+  "editorid": "_SLSRT_SH_SeeMK_08",
+  "parent": "_SLSRT_SH_SeeMK",
+  "ops": [
+   {
+    "field_path": "Responses",
+    "op": "Add",
+    "compose": {
+     "type": "DialogResponse",
+     "fields": {
+      "Text": "Best market day in years. I'll be wanking over those tits all winter.",
+      "Emotion": "Neutral",
+      "EmotionValue": "50",
+      "ResponseNumber": "1"
+     }
+    }
+   },
+   {
+    "field_path": "Flags.Flags",
+    "value": "Random"
+   },
+   {
+    "field_path": "PreviousDialog",
+    "value": "@_SLSRT_SH_SeeMK_07"
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "compose": {
+     "type": "ConditionFloat",
+     "fields": {
+      "CompareOperator": "EqualTo",
+      "ComparisonValue": "0"
+     },
+     "sets": [
+      {
+       "path": "Data",
+       "compose": {
+        "type": "IsChildConditionData",
+        "fields": {
+         "RunOnType": "Subject"
+        }
+       }
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "compose": {
+     "type": "ConditionFloat",
+     "fields": {
+      "CompareOperator": "EqualTo",
+      "ComparisonValue": "1"
+     },
+     "sets": [
+      {
+       "path": "Data",
+       "compose": {
+        "type": "GetIsSexConditionData",
+        "fields": {
+         "MaleFemaleGender": "Male",
+         "RunOnType": "Subject"
+        }
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "record_type": "DialogResponses",
+  "editorid": "_SLSRT_SH_SeeSP_01",
+  "parent": "_SLSRT_SH_SeeSP",
+  "ops": [
+   {
+    "field_path": "Responses",
+    "op": "Add",
+    "compose": {
+     "type": "DialogResponse",
+     "fields": {
+      "Text": "Did that whore just beg him to beat her arse?",
+      "Emotion": "Neutral",
+      "EmotionValue": "50",
+      "ResponseNumber": "1"
+     }
+    }
+   },
+   {
+    "field_path": "Flags.Flags",
+    "value": "Random"
+   },
+   {
+    "field_path": "PreviousDialog",
+    "value": "0"
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "compose": {
+     "type": "ConditionFloat",
+     "fields": {
+      "CompareOperator": "EqualTo",
+      "ComparisonValue": "0"
+     },
+     "sets": [
+      {
+       "path": "Data",
+       "compose": {
+        "type": "IsChildConditionData",
+        "fields": {
+         "RunOnType": "Subject"
+        }
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "record_type": "DialogResponses",
+  "editorid": "_SLSRT_SH_SeeSP_02",
+  "parent": "_SLSRT_SH_SeeSP",
+  "ops": [
+   {
+    "field_path": "Responses",
+    "op": "Add",
+    "compose": {
+     "type": "DialogResponse",
+     "fields": {
+      "Text": "Harder! The bitch can still stand!",
+      "Emotion": "Neutral",
+      "EmotionValue": "50",
+      "ResponseNumber": "1"
+     }
+    }
+   },
+   {
+    "field_path": "Flags.Flags",
+    "value": "Random"
+   },
+   {
+    "field_path": "PreviousDialog",
+    "value": "@_SLSRT_SH_SeeSP_01"
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "compose": {
+     "type": "ConditionFloat",
+     "fields": {
+      "CompareOperator": "EqualTo",
+      "ComparisonValue": "0"
+     },
+     "sets": [
+      {
+       "path": "Data",
+       "compose": {
+        "type": "IsChildConditionData",
+        "fields": {
+         "RunOnType": "Subject"
+        }
+       }
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "compose": {
+     "type": "ConditionFloat",
+     "fields": {
+      "CompareOperator": "EqualTo",
+      "ComparisonValue": "1"
+     },
+     "sets": [
+      {
+       "path": "Data",
+       "compose": {
+        "type": "GetIsSexConditionData",
+        "fields": {
+         "MaleFemaleGender": "Male",
+         "RunOnType": "Subject"
+        }
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "record_type": "DialogResponses",
+  "editorid": "_SLSRT_SH_SeeSP_03",
+  "parent": "_SLSRT_SH_SeeSP",
+  "ops": [
+   {
+    "field_path": "Responses",
+    "op": "Add",
+    "compose": {
+     "type": "DialogResponse",
+     "fields": {
+      "Text": "And she thanks him for it. What a disgusting slut.",
+      "Emotion": "Neutral",
+      "EmotionValue": "50",
+      "ResponseNumber": "1"
+     }
+    }
+   },
+   {
+    "field_path": "Flags.Flags",
+    "value": "Random"
+   },
+   {
+    "field_path": "PreviousDialog",
+    "value": "@_SLSRT_SH_SeeSP_02"
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "compose": {
+     "type": "ConditionFloat",
+     "fields": {
+      "CompareOperator": "EqualTo",
+      "ComparisonValue": "0"
+     },
+     "sets": [
+      {
+       "path": "Data",
+       "compose": {
+        "type": "IsChildConditionData",
+        "fields": {
+         "RunOnType": "Subject"
+        }
+       }
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "compose": {
+     "type": "ConditionFloat",
+     "fields": {
+      "CompareOperator": "EqualTo",
+      "ComparisonValue": "1"
+     },
+     "sets": [
+      {
+       "path": "Data",
+       "compose": {
+        "type": "GetIsSexConditionData",
+        "fields": {
+         "MaleFemaleGender": "Female",
+         "RunOnType": "Subject"
+        }
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "record_type": "DialogResponses",
+  "editorid": "_SLSRT_SH_Hit_01",
+  "parent": "_SLSRT_SH_Hit",
+  "ops": [
+   {
+    "field_path": "Responses",
+    "op": "Add",
+    "compose": {
+     "type": "DialogResponse",
+     "fields": {
+      "Text": "Count them, whore! Loud enough for the whole street!",
+      "Emotion": "Neutral",
+      "EmotionValue": "50",
+      "ResponseNumber": "1"
+     }
+    }
+   },
+   {
+    "field_path": "Flags.Flags",
+    "value": "Random"
+   },
+   {
+    "field_path": "PreviousDialog",
+    "value": "0"
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "compose": {
+     "type": "ConditionFloat",
+     "fields": {
+      "CompareOperator": "EqualTo",
+      "ComparisonValue": "0"
+     },
+     "sets": [
+      {
+       "path": "Data",
+       "compose": {
+        "type": "IsChildConditionData",
+        "fields": {
+         "RunOnType": "Subject"
+        }
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "record_type": "DialogResponses",
+  "editorid": "_SLSRT_SH_Hit_02",
+  "parent": "_SLSRT_SH_Hit",
+  "ops": [
+   {
+    "field_path": "Responses",
+    "op": "Add",
+    "compose": {
+     "type": "DialogResponse",
+     "fields": {
+      "Text": "Look at that fat arse wobble!",
+      "Emotion": "Neutral",
+      "EmotionValue": "50",
+      "ResponseNumber": "1"
+     }
+    }
+   },
+   {
+    "field_path": "Flags.Flags",
+    "value": "Random"
+   },
+   {
+    "field_path": "PreviousDialog",
+    "value": "@_SLSRT_SH_Hit_01"
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "compose": {
+     "type": "ConditionFloat",
+     "fields": {
+      "CompareOperator": "EqualTo",
+      "ComparisonValue": "0"
+     },
+     "sets": [
+      {
+       "path": "Data",
+       "compose": {
+        "type": "IsChildConditionData",
+        "fields": {
+         "RunOnType": "Subject"
+        }
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "record_type": "DialogResponses",
+  "editorid": "_SLSRT_SH_Hit_03",
+  "parent": "_SLSRT_SH_Hit",
+  "ops": [
+   {
+    "field_path": "Responses",
+    "op": "Add",
+    "compose": {
+     "type": "DialogResponse",
+     "fields": {
+      "Text": "Stop squirming, bitch. You begged for this.",
+      "Emotion": "Neutral",
+      "EmotionValue": "50",
+      "ResponseNumber": "1"
+     }
+    }
+   },
+   {
+    "field_path": "Flags.Flags",
+    "value": "Random"
+   },
+   {
+    "field_path": "PreviousDialog",
+    "value": "@_SLSRT_SH_Hit_02"
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "compose": {
+     "type": "ConditionFloat",
+     "fields": {
+      "CompareOperator": "EqualTo",
+      "ComparisonValue": "0"
+     },
+     "sets": [
+      {
+       "path": "Data",
+       "compose": {
+        "type": "IsChildConditionData",
+        "fields": {
+         "RunOnType": "Subject"
+        }
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "record_type": "DialogResponses",
+  "editorid": "_SLSRT_SH_LaterMK_01",
+  "parent": "_SLSRT_SH_LaterMK",
+  "ops": [
+   {
+    "field_path": "Responses",
+    "op": "Add",
+    "compose": {
+     "type": "DialogResponse",
+     "fields": {
+      "Text": "Didn't recognise you with your cunt covered.",
+      "Emotion": "Neutral",
+      "EmotionValue": "50",
+      "ResponseNumber": "1"
+     }
+    }
+   },
+   {
+    "field_path": "Flags.Flags",
+    "value": "Random"
+   },
+   {
+    "field_path": "PreviousDialog",
+    "value": "0"
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "compose": {
+     "type": "ConditionFloat",
+     "fields": {
+      "CompareOperator": "EqualTo",
+      "ComparisonValue": "0"
+     },
+     "sets": [
+      {
+       "path": "Data",
+       "compose": {
+        "type": "IsChildConditionData",
+        "fields": {
+         "RunOnType": "Subject"
+        }
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "record_type": "DialogResponses",
+  "editorid": "_SLSRT_SH_LaterMK_02",
+  "parent": "_SLSRT_SH_LaterMK",
+  "ops": [
+   {
+    "field_path": "Responses",
+    "op": "Add",
+    "compose": {
+     "type": "DialogResponse",
+     "fields": {
+      "Text": "There goes the market slut. When do we get to see those tits again?",
+      "Emotion": "Neutral",
+      "EmotionValue": "50",
+      "ResponseNumber": "1"
+     }
+    }
+   },
+   {
+    "field_path": "Flags.Flags",
+    "value": "Random"
+   },
+   {
+    "field_path": "PreviousDialog",
+    "value": "@_SLSRT_SH_LaterMK_01"
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "compose": {
+     "type": "ConditionFloat",
+     "fields": {
+      "CompareOperator": "EqualTo",
+      "ComparisonValue": "0"
+     },
+     "sets": [
+      {
+       "path": "Data",
+       "compose": {
+        "type": "IsChildConditionData",
+        "fields": {
+         "RunOnType": "Subject"
+        }
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "record_type": "DialogResponses",
+  "editorid": "_SLSRT_SH_LaterSP_01",
+  "parent": "_SLSRT_SH_LaterSP",
+  "ops": [
+   {
+    "field_path": "Responses",
+    "op": "Add",
+    "compose": {
+     "type": "DialogResponse",
+     "fields": {
+      "Text": "Back for more, slut? My hand's still sore from that fat arse of yours.",
+      "Emotion": "Neutral",
+      "EmotionValue": "50",
+      "ResponseNumber": "1"
+     }
+    }
+   },
+   {
+    "field_path": "Flags.Flags",
+    "value": "Random"
+   },
+   {
+    "field_path": "PreviousDialog",
+    "value": "0"
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "compose": {
+     "type": "ConditionFloat",
+     "fields": {
+      "CompareOperator": "EqualTo",
+      "ComparisonValue": "0"
+     },
+     "sets": [
+      {
+       "path": "Data",
+       "compose": {
+        "type": "IsChildConditionData",
+        "fields": {
+         "RunOnType": "Subject"
+        }
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "record_type": "DialogResponses",
+  "editorid": "_SLSRT_SH_LaterSP_02",
+  "parent": "_SLSRT_SH_LaterSP",
+  "ops": [
+   {
+    "field_path": "Responses",
+    "op": "Add",
+    "compose": {
+     "type": "DialogResponse",
+     "fields": {
+      "Text": "How's the arse, whore? Still wearing my handprints?",
+      "Emotion": "Neutral",
+      "EmotionValue": "50",
+      "ResponseNumber": "1"
+     }
+    }
+   },
+   {
+    "field_path": "Flags.Flags",
+    "value": "Random"
+   },
+   {
+    "field_path": "PreviousDialog",
+    "value": "@_SLSRT_SH_LaterSP_01"
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "compose": {
+     "type": "ConditionFloat",
+     "fields": {
+      "CompareOperator": "EqualTo",
+      "ComparisonValue": "0"
+     },
+     "sets": [
+      {
+       "path": "Data",
+       "compose": {
+        "type": "IsChildConditionData",
+        "fields": {
+         "RunOnType": "Subject"
+        }
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "record_type": "DialogTopic",
+  "editorid": "_SLSRT_SH_Yes1MK",
+  "ops": [
+   {
+    "field_path": "Quest",
+    "value": "01C004:SL Survival.esp"
+   },
+   {
+    "field_path": "Subtype",
+    "value": "Custom"
+   },
+   {
+    "field_path": "Category",
+    "value": "Topic"
+   },
+   {
+    "field_path": "Priority",
+    "value": "50"
+   },
+   {
+    "field_path": "Branch",
+    "value": "01C006:SL Survival.esp"
+   },
+   {
+    "field_path": "Name",
+    "value": "I'll do it. I'll show them everything, like the whore I am."
+   }
+  ]
+ },
+ {
+  "record_type": "DialogTopic",
+  "editorid": "_SLSRT_SH_Yes2MK",
+  "ops": [
+   {
+    "field_path": "Quest",
+    "value": "01C004:SL Survival.esp"
+   },
+   {
+    "field_path": "Subtype",
+    "value": "Custom"
+   },
+   {
+    "field_path": "Category",
+    "value": "Topic"
+   },
+   {
+    "field_path": "Priority",
+    "value": "50"
+   },
+   {
+    "field_path": "Branch",
+    "value": "01C006:SL Survival.esp"
+   },
+   {
+    "field_path": "Name",
+    "value": "Naked? With everyone staring at my cunt? ...Fine."
+   }
+  ]
+ },
+ {
+  "record_type": "DialogTopic",
+  "editorid": "_SLSRT_SH_SoftMK",
+  "ops": [
+   {
+    "field_path": "Quest",
+    "value": "01C004:SL Survival.esp"
+   },
+   {
+    "field_path": "Subtype",
+    "value": "Custom"
+   },
+   {
+    "field_path": "Category",
+    "value": "Topic"
+   },
+   {
+    "field_path": "Priority",
+    "value": "50"
+   },
+   {
+    "field_path": "Branch",
+    "value": "01C006:SL Survival.esp"
+   },
+   {
+    "field_path": "Name",
+    "value": "Please, can't I at least cover my cunt?"
+   }
+  ]
+ },
+ {
+  "record_type": "DialogTopic",
+  "editorid": "_SLSRT_SH_NoMK",
+  "ops": [
+   {
+    "field_path": "Quest",
+    "value": "01C004:SL Survival.esp"
+   },
+   {
+    "field_path": "Subtype",
+    "value": "Custom"
+   },
+   {
+    "field_path": "Category",
+    "value": "Topic"
+   },
+   {
+    "field_path": "Priority",
+    "value": "50"
+   },
+   {
+    "field_path": "Branch",
+    "value": "01C006:SL Survival.esp"
+   },
+   {
+    "field_path": "Name",
+    "value": "Fuck you. I'm not that desperate."
+   }
+  ]
+ },
+ {
+  "record_type": "DialogResponses",
+  "editorid": "_SLSRT_SH_Yes1MK_01",
+  "parent": "_SLSRT_SH_Yes1MK",
+  "ops": [
+   {
+    "field_path": "Responses",
+    "op": "Add",
+    "compose": {
+     "type": "DialogResponse",
+     "fields": {
+      "Text": "Good whore. Get those rags off, then. The cocks at the market won't stiffen themselves.",
+      "Emotion": "Neutral",
+      "EmotionValue": "50",
+      "ResponseNumber": "1"
+     }
+    }
+   },
+   {
+    "field_path": "Flags.Flags",
+    "value": "Goodbye, Random"
+   },
+   {
+    "field_path": "PreviousDialog",
+    "value": "0"
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "compose": {
+     "type": "ConditionFloat",
+     "fields": {
+      "CompareOperator": "EqualTo",
+      "ComparisonValue": "0"
+     },
+     "sets": [
+      {
+       "path": "Data",
+       "compose": {
+        "type": "IsChildConditionData",
+        "fields": {
+         "RunOnType": "Subject"
+        }
+       }
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "VirtualMachineAdapter",
+    "compose": {
+     "type": "DialogResponsesAdapter",
+     "fields": {
+      "Version": "5",
+      "ObjectFormat": "2"
+     },
+     "sets": [
+      {
+       "path": "Scripts",
+       "verb": "Add",
+       "compose": {
+        "type": "ScriptEntry",
+        "fields": {
+         "Name": "_SLSRT_TIF_Shame",
+         "Flags": "Local"
+        },
+        "sets": [
+         {
+          "path": "Properties",
+          "verb": "Add",
+          "compose": {
+           "type": "ScriptIntProperty",
+           "fields": {
+            "Name": "Choice",
+            "Flags": "Edited",
+            "Data": "1"
+           }
+          }
+         }
+        ]
+       }
+      },
+      {
+       "path": "ScriptFragments.FileName",
+       "value": "_SLSRT_TIF_Shame"
+      },
+      {
+       "path": "ScriptFragments.ExtraBindDataVersion",
+       "value": "2"
+      },
+      {
+       "path": "ScriptFragments.OnEnd",
+       "compose": {
+        "type": "ScriptFragment",
+        "fields": {
+         "ScriptName": "_SLSRT_TIF_Shame",
+         "FragmentName": "Fragment_0",
+         "ExtraBindDataVersion": "1"
+        }
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "record_type": "DialogResponses",
+  "editorid": "_SLSRT_SH_Yes1MK_02",
+  "parent": "_SLSRT_SH_Yes1MK",
+  "ops": [
+   {
+    "field_path": "Responses",
+    "op": "Add",
+    "compose": {
+     "type": "DialogResponse",
+     "fields": {
+      "Text": "Didn't even have to think about it, did you? Born to be gawked at, you filthy slut.",
+      "Emotion": "Neutral",
+      "EmotionValue": "50",
+      "ResponseNumber": "1"
+     }
+    }
+   },
+   {
+    "field_path": "Flags.Flags",
+    "value": "Goodbye, Random"
+   },
+   {
+    "field_path": "PreviousDialog",
+    "value": "@_SLSRT_SH_Yes1MK_01"
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "compose": {
+     "type": "ConditionFloat",
+     "fields": {
+      "CompareOperator": "EqualTo",
+      "ComparisonValue": "0"
+     },
+     "sets": [
+      {
+       "path": "Data",
+       "compose": {
+        "type": "IsChildConditionData",
+        "fields": {
+         "RunOnType": "Subject"
+        }
+       }
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "VirtualMachineAdapter",
+    "compose": {
+     "type": "DialogResponsesAdapter",
+     "fields": {
+      "Version": "5",
+      "ObjectFormat": "2"
+     },
+     "sets": [
+      {
+       "path": "Scripts",
+       "verb": "Add",
+       "compose": {
+        "type": "ScriptEntry",
+        "fields": {
+         "Name": "_SLSRT_TIF_Shame",
+         "Flags": "Local"
+        },
+        "sets": [
+         {
+          "path": "Properties",
+          "verb": "Add",
+          "compose": {
+           "type": "ScriptIntProperty",
+           "fields": {
+            "Name": "Choice",
+            "Flags": "Edited",
+            "Data": "1"
+           }
+          }
+         }
+        ]
+       }
+      },
+      {
+       "path": "ScriptFragments.FileName",
+       "value": "_SLSRT_TIF_Shame"
+      },
+      {
+       "path": "ScriptFragments.ExtraBindDataVersion",
+       "value": "2"
+      },
+      {
+       "path": "ScriptFragments.OnEnd",
+       "compose": {
+        "type": "ScriptFragment",
+        "fields": {
+         "ScriptName": "_SLSRT_TIF_Shame",
+         "FragmentName": "Fragment_0",
+         "ExtraBindDataVersion": "1"
+        }
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "record_type": "DialogResponses",
+  "editorid": "_SLSRT_SH_Yes1MK_03",
+  "parent": "_SLSRT_SH_Yes1MK",
+  "ops": [
+   {
+    "field_path": "Responses",
+    "op": "Add",
+    "compose": {
+     "type": "DialogResponse",
+     "fields": {
+      "Text": "Blushing? With a cunt as well travelled as yours? Save it for the crowd.",
+      "Emotion": "Neutral",
+      "EmotionValue": "50",
+      "ResponseNumber": "1"
+     }
+    }
+   },
+   {
+    "field_path": "Flags.Flags",
+    "value": "Goodbye, Random"
+   },
+   {
+    "field_path": "PreviousDialog",
+    "value": "@_SLSRT_SH_Yes1MK_02"
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "compose": {
+     "type": "ConditionFloat",
+     "fields": {
+      "CompareOperator": "EqualTo",
+      "ComparisonValue": "0"
+     },
+     "sets": [
+      {
+       "path": "Data",
+       "compose": {
+        "type": "IsChildConditionData",
+        "fields": {
+         "RunOnType": "Subject"
+        }
+       }
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "VirtualMachineAdapter",
+    "compose": {
+     "type": "DialogResponsesAdapter",
+     "fields": {
+      "Version": "5",
+      "ObjectFormat": "2"
+     },
+     "sets": [
+      {
+       "path": "Scripts",
+       "verb": "Add",
+       "compose": {
+        "type": "ScriptEntry",
+        "fields": {
+         "Name": "_SLSRT_TIF_Shame",
+         "Flags": "Local"
+        },
+        "sets": [
+         {
+          "path": "Properties",
+          "verb": "Add",
+          "compose": {
+           "type": "ScriptIntProperty",
+           "fields": {
+            "Name": "Choice",
+            "Flags": "Edited",
+            "Data": "1"
+           }
+          }
+         }
+        ]
+       }
+      },
+      {
+       "path": "ScriptFragments.FileName",
+       "value": "_SLSRT_TIF_Shame"
+      },
+      {
+       "path": "ScriptFragments.ExtraBindDataVersion",
+       "value": "2"
+      },
+      {
+       "path": "ScriptFragments.OnEnd",
+       "compose": {
+        "type": "ScriptFragment",
+        "fields": {
+         "ScriptName": "_SLSRT_TIF_Shame",
+         "FragmentName": "Fragment_0",
+         "ExtraBindDataVersion": "1"
+        }
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "record_type": "DialogResponses",
+  "editorid": "_SLSRT_SH_Yes2MK_01",
+  "parent": "_SLSRT_SH_Yes2MK",
+  "ops": [
+   {
+    "field_path": "Responses",
+    "op": "Add",
+    "compose": {
+     "type": "DialogResponse",
+     "fields": {
+      "Text": "Good whore. Get those rags off, then. The cocks at the market won't stiffen themselves.",
+      "Emotion": "Neutral",
+      "EmotionValue": "50",
+      "ResponseNumber": "1"
+     }
+    }
+   },
+   {
+    "field_path": "Flags.Flags",
+    "value": "Goodbye, Random"
+   },
+   {
+    "field_path": "PreviousDialog",
+    "value": "0"
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "compose": {
+     "type": "ConditionFloat",
+     "fields": {
+      "CompareOperator": "EqualTo",
+      "ComparisonValue": "0"
+     },
+     "sets": [
+      {
+       "path": "Data",
+       "compose": {
+        "type": "IsChildConditionData",
+        "fields": {
+         "RunOnType": "Subject"
+        }
+       }
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "VirtualMachineAdapter",
+    "compose": {
+     "type": "DialogResponsesAdapter",
+     "fields": {
+      "Version": "5",
+      "ObjectFormat": "2"
+     },
+     "sets": [
+      {
+       "path": "Scripts",
+       "verb": "Add",
+       "compose": {
+        "type": "ScriptEntry",
+        "fields": {
+         "Name": "_SLSRT_TIF_Shame",
+         "Flags": "Local"
+        },
+        "sets": [
+         {
+          "path": "Properties",
+          "verb": "Add",
+          "compose": {
+           "type": "ScriptIntProperty",
+           "fields": {
+            "Name": "Choice",
+            "Flags": "Edited",
+            "Data": "1"
+           }
+          }
+         }
+        ]
+       }
+      },
+      {
+       "path": "ScriptFragments.FileName",
+       "value": "_SLSRT_TIF_Shame"
+      },
+      {
+       "path": "ScriptFragments.ExtraBindDataVersion",
+       "value": "2"
+      },
+      {
+       "path": "ScriptFragments.OnEnd",
+       "compose": {
+        "type": "ScriptFragment",
+        "fields": {
+         "ScriptName": "_SLSRT_TIF_Shame",
+         "FragmentName": "Fragment_0",
+         "ExtraBindDataVersion": "1"
+        }
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "record_type": "DialogResponses",
+  "editorid": "_SLSRT_SH_Yes2MK_02",
+  "parent": "_SLSRT_SH_Yes2MK",
+  "ops": [
+   {
+    "field_path": "Responses",
+    "op": "Add",
+    "compose": {
+     "type": "DialogResponse",
+     "fields": {
+      "Text": "Didn't even have to think about it, did you? Born to be gawked at, you filthy slut.",
+      "Emotion": "Neutral",
+      "EmotionValue": "50",
+      "ResponseNumber": "1"
+     }
+    }
+   },
+   {
+    "field_path": "Flags.Flags",
+    "value": "Goodbye, Random"
+   },
+   {
+    "field_path": "PreviousDialog",
+    "value": "@_SLSRT_SH_Yes2MK_01"
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "compose": {
+     "type": "ConditionFloat",
+     "fields": {
+      "CompareOperator": "EqualTo",
+      "ComparisonValue": "0"
+     },
+     "sets": [
+      {
+       "path": "Data",
+       "compose": {
+        "type": "IsChildConditionData",
+        "fields": {
+         "RunOnType": "Subject"
+        }
+       }
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "VirtualMachineAdapter",
+    "compose": {
+     "type": "DialogResponsesAdapter",
+     "fields": {
+      "Version": "5",
+      "ObjectFormat": "2"
+     },
+     "sets": [
+      {
+       "path": "Scripts",
+       "verb": "Add",
+       "compose": {
+        "type": "ScriptEntry",
+        "fields": {
+         "Name": "_SLSRT_TIF_Shame",
+         "Flags": "Local"
+        },
+        "sets": [
+         {
+          "path": "Properties",
+          "verb": "Add",
+          "compose": {
+           "type": "ScriptIntProperty",
+           "fields": {
+            "Name": "Choice",
+            "Flags": "Edited",
+            "Data": "1"
+           }
+          }
+         }
+        ]
+       }
+      },
+      {
+       "path": "ScriptFragments.FileName",
+       "value": "_SLSRT_TIF_Shame"
+      },
+      {
+       "path": "ScriptFragments.ExtraBindDataVersion",
+       "value": "2"
+      },
+      {
+       "path": "ScriptFragments.OnEnd",
+       "compose": {
+        "type": "ScriptFragment",
+        "fields": {
+         "ScriptName": "_SLSRT_TIF_Shame",
+         "FragmentName": "Fragment_0",
+         "ExtraBindDataVersion": "1"
+        }
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "record_type": "DialogResponses",
+  "editorid": "_SLSRT_SH_Yes2MK_03",
+  "parent": "_SLSRT_SH_Yes2MK",
+  "ops": [
+   {
+    "field_path": "Responses",
+    "op": "Add",
+    "compose": {
+     "type": "DialogResponse",
+     "fields": {
+      "Text": "Blushing? With a cunt as well travelled as yours? Save it for the crowd.",
+      "Emotion": "Neutral",
+      "EmotionValue": "50",
+      "ResponseNumber": "1"
+     }
+    }
+   },
+   {
+    "field_path": "Flags.Flags",
+    "value": "Goodbye, Random"
+   },
+   {
+    "field_path": "PreviousDialog",
+    "value": "@_SLSRT_SH_Yes2MK_02"
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "compose": {
+     "type": "ConditionFloat",
+     "fields": {
+      "CompareOperator": "EqualTo",
+      "ComparisonValue": "0"
+     },
+     "sets": [
+      {
+       "path": "Data",
+       "compose": {
+        "type": "IsChildConditionData",
+        "fields": {
+         "RunOnType": "Subject"
+        }
+       }
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "VirtualMachineAdapter",
+    "compose": {
+     "type": "DialogResponsesAdapter",
+     "fields": {
+      "Version": "5",
+      "ObjectFormat": "2"
+     },
+     "sets": [
+      {
+       "path": "Scripts",
+       "verb": "Add",
+       "compose": {
+        "type": "ScriptEntry",
+        "fields": {
+         "Name": "_SLSRT_TIF_Shame",
+         "Flags": "Local"
+        },
+        "sets": [
+         {
+          "path": "Properties",
+          "verb": "Add",
+          "compose": {
+           "type": "ScriptIntProperty",
+           "fields": {
+            "Name": "Choice",
+            "Flags": "Edited",
+            "Data": "1"
+           }
+          }
+         }
+        ]
+       }
+      },
+      {
+       "path": "ScriptFragments.FileName",
+       "value": "_SLSRT_TIF_Shame"
+      },
+      {
+       "path": "ScriptFragments.ExtraBindDataVersion",
+       "value": "2"
+      },
+      {
+       "path": "ScriptFragments.OnEnd",
+       "compose": {
+        "type": "ScriptFragment",
+        "fields": {
+         "ScriptName": "_SLSRT_TIF_Shame",
+         "FragmentName": "Fragment_0",
+         "ExtraBindDataVersion": "1"
+        }
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "record_type": "DialogResponses",
+  "editorid": "_SLSRT_SH_SoftMK_01",
+  "parent": "_SLSRT_SH_SoftMK",
+  "ops": [
+   {
+    "field_path": "Responses",
+    "op": "Add",
+    "compose": {
+     "type": "DialogResponse",
+     "fields": {
+      "Text": "Cover it? Half the town's been in it already. Everything off, bitch.",
+      "Emotion": "Neutral",
+      "EmotionValue": "50",
+      "ResponseNumber": "1"
+     }
+    }
+   },
+   {
+    "field_path": "Flags.Flags",
+    "value": "Random"
+   },
+   {
+    "field_path": "PreviousDialog",
+    "value": "0"
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "compose": {
+     "type": "ConditionFloat",
+     "fields": {
+      "CompareOperator": "EqualTo",
+      "ComparisonValue": "0"
+     },
+     "sets": [
+      {
+       "path": "Data",
+       "compose": {
+        "type": "IsChildConditionData",
+        "fields": {
+         "RunOnType": "Subject"
+        }
+       }
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "LinkTo",
+    "op": "Add",
+    "value": "@_SLSRT_SH_Yes1MK"
+   },
+   {
+    "field_path": "LinkTo",
+    "op": "Add",
+    "value": "@_SLSRT_SH_NoMK"
+   }
+  ]
+ },
+ {
+  "record_type": "DialogResponses",
+  "editorid": "_SLSRT_SH_SoftMK_02",
+  "parent": "_SLSRT_SH_SoftMK",
+  "ops": [
+   {
+    "field_path": "Responses",
+    "op": "Add",
+    "compose": {
+     "type": "DialogResponse",
+     "fields": {
+      "Text": "Beggars don't haggle, cunt. Everything off, or go and starve in a ditch.",
+      "Emotion": "Neutral",
+      "EmotionValue": "50",
+      "ResponseNumber": "1"
+     }
+    }
+   },
+   {
+    "field_path": "Flags.Flags",
+    "value": "Random"
+   },
+   {
+    "field_path": "PreviousDialog",
+    "value": "@_SLSRT_SH_SoftMK_01"
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "compose": {
+     "type": "ConditionFloat",
+     "fields": {
+      "CompareOperator": "EqualTo",
+      "ComparisonValue": "0"
+     },
+     "sets": [
+      {
+       "path": "Data",
+       "compose": {
+        "type": "IsChildConditionData",
+        "fields": {
+         "RunOnType": "Subject"
+        }
+       }
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "LinkTo",
+    "op": "Add",
+    "value": "@_SLSRT_SH_Yes1MK"
+   },
+   {
+    "field_path": "LinkTo",
+    "op": "Add",
+    "value": "@_SLSRT_SH_NoMK"
+   }
+  ]
+ },
+ {
+  "record_type": "DialogResponses",
+  "editorid": "_SLSRT_SH_NoMK_01",
+  "parent": "_SLSRT_SH_NoMK",
+  "ops": [
+   {
+    "field_path": "Responses",
+    "op": "Add",
+    "compose": {
+     "type": "DialogResponse",
+     "fields": {
+      "Text": "Fuck off, then. Come back when your belly's as empty as your head, you stupid cunt.",
+      "Emotion": "Neutral",
+      "EmotionValue": "50",
+      "ResponseNumber": "1"
+     }
+    }
+   },
+   {
+    "field_path": "Flags.Flags",
+    "value": "Goodbye, Random"
+   },
+   {
+    "field_path": "PreviousDialog",
+    "value": "0"
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "compose": {
+     "type": "ConditionFloat",
+     "fields": {
+      "CompareOperator": "EqualTo",
+      "ComparisonValue": "0"
+     },
+     "sets": [
+      {
+       "path": "Data",
+       "compose": {
+        "type": "IsChildConditionData",
+        "fields": {
+         "RunOnType": "Subject"
+        }
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "record_type": "DialogResponses",
+  "editorid": "_SLSRT_SH_NoMK_02",
+  "parent": "_SLSRT_SH_NoMK",
+  "ops": [
+   {
+    "field_path": "Responses",
+    "op": "Add",
+    "compose": {
+     "type": "DialogResponse",
+     "fields": {
+      "Text": "Suit yourself, bitch. You'll come crawling back. Whores like you always do.",
+      "Emotion": "Neutral",
+      "EmotionValue": "50",
+      "ResponseNumber": "1"
+     }
+    }
+   },
+   {
+    "field_path": "Flags.Flags",
+    "value": "Goodbye, Random"
+   },
+   {
+    "field_path": "PreviousDialog",
+    "value": "@_SLSRT_SH_NoMK_01"
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "compose": {
+     "type": "ConditionFloat",
+     "fields": {
+      "CompareOperator": "EqualTo",
+      "ComparisonValue": "0"
+     },
+     "sets": [
+      {
+       "path": "Data",
+       "compose": {
+        "type": "IsChildConditionData",
+        "fields": {
+         "RunOnType": "Subject"
+        }
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "record_type": "DialogResponses",
+  "editorid": "_SLSRT_SH_OfferMK_01",
+  "parent": "01C578:SL Survival.esp",
+  "ops": [
+   {
+    "field_path": "Responses",
+    "op": "Add",
+    "compose": {
+     "type": "DialogResponse",
+     "fields": {
+      "Text": "You want something from me, whore? Then walk the market. Tits out, arse out, cunt out. And don't you dare cover up.",
+      "Emotion": "Neutral",
+      "EmotionValue": "50",
+      "ResponseNumber": "1"
+     }
+    }
+   },
+   {
+    "field_path": "Responses",
+    "op": "Add",
+    "compose": {
+     "type": "DialogResponse",
+     "fields": {
+      "Text": "No running. No hands over your cunt. If nobody's staring at it, it doesn't count.",
+      "Emotion": "Neutral",
+      "EmotionValue": "50",
+      "ResponseNumber": "2"
+     }
+    }
+   },
+   {
+    "field_path": "Flags.Flags",
+    "value": "Random"
+   },
+   {
+    "field_path": "PreviousDialog",
+    "value": "03693F:SL Survival.esp"
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "compose": {
+     "type": "ConditionFloat",
+     "fields": {
+      "CompareOperator": "EqualTo",
+      "ComparisonValue": "1"
+     },
+     "sets": [
+      {
+       "path": "Data",
+       "compose": {
+        "type": "GetGlobalValueConditionData",
+        "fields": {
+         "Global": "@_SLSRT_SH_Offer",
+         "RunOnType": "Subject"
+        }
+       }
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "compose": {
+     "type": "ConditionFloat",
+     "fields": {
+      "CompareOperator": "EqualTo",
+      "ComparisonValue": "0"
+     },
+     "sets": [
+      {
+       "path": "Data",
+       "compose": {
+        "type": "IsChildConditionData",
+        "fields": {
+         "RunOnType": "Subject"
+        }
+       }
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "LinkTo",
+    "op": "Add",
+    "value": "@_SLSRT_SH_Yes1MK"
+   },
+   {
+    "field_path": "LinkTo",
+    "op": "Add",
+    "value": "@_SLSRT_SH_Yes2MK"
+   },
+   {
+    "field_path": "LinkTo",
+    "op": "Add",
+    "value": "@_SLSRT_SH_SoftMK"
+   },
+   {
+    "field_path": "LinkTo",
+    "op": "Add",
+    "value": "@_SLSRT_SH_NoMK"
+   }
+  ]
+ },
+ {
+  "record_type": "DialogResponses",
+  "editorid": "_SLSRT_SH_OfferMK_02",
+  "parent": "01C578:SL Survival.esp",
+  "ops": [
+   {
+    "field_path": "Responses",
+    "op": "Add",
+    "compose": {
+     "type": "DialogResponse",
+     "fields": {
+      "Text": "I'll help you, slut. But first the whole market gets a good long look at every hole you've got.",
+      "Emotion": "Neutral",
+      "EmotionValue": "50",
+      "ResponseNumber": "1"
+     }
+    }
+   },
+   {
+    "field_path": "Responses",
+    "op": "Add",
+    "compose": {
+     "type": "DialogResponse",
+     "fields": {
+      "Text": "Walk slowly, tits up, hands at your sides. Give the men time to pick which hole they'd want first.",
+      "Emotion": "Neutral",
+      "EmotionValue": "50",
+      "ResponseNumber": "2"
+     }
+    }
+   },
+   {
+    "field_path": "Flags.Flags",
+    "value": "Random"
+   },
+   {
+    "field_path": "PreviousDialog",
+    "value": "@_SLSRT_SH_OfferMK_01"
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "compose": {
+     "type": "ConditionFloat",
+     "fields": {
+      "CompareOperator": "EqualTo",
+      "ComparisonValue": "1"
+     },
+     "sets": [
+      {
+       "path": "Data",
+       "compose": {
+        "type": "GetGlobalValueConditionData",
+        "fields": {
+         "Global": "@_SLSRT_SH_Offer",
+         "RunOnType": "Subject"
+        }
+       }
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "compose": {
+     "type": "ConditionFloat",
+     "fields": {
+      "CompareOperator": "EqualTo",
+      "ComparisonValue": "0"
+     },
+     "sets": [
+      {
+       "path": "Data",
+       "compose": {
+        "type": "IsChildConditionData",
+        "fields": {
+         "RunOnType": "Subject"
+        }
+       }
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "LinkTo",
+    "op": "Add",
+    "value": "@_SLSRT_SH_Yes1MK"
+   },
+   {
+    "field_path": "LinkTo",
+    "op": "Add",
+    "value": "@_SLSRT_SH_Yes2MK"
+   },
+   {
+    "field_path": "LinkTo",
+    "op": "Add",
+    "value": "@_SLSRT_SH_SoftMK"
+   },
+   {
+    "field_path": "LinkTo",
+    "op": "Add",
+    "value": "@_SLSRT_SH_NoMK"
+   }
+  ]
+ },
+ {
+  "record_type": "DialogResponses",
+  "editorid": "_SLSRT_SH_OfferMK_03",
+  "parent": "01C578:SL Survival.esp",
+  "ops": [
+   {
+    "field_path": "Responses",
+    "op": "Add",
+    "compose": {
+     "type": "DialogResponse",
+     "fields": {
+      "Text": "Strip. Then drag that used-up body past every stall in town, so they all know what a desperate slut looks like by daylight.",
+      "Emotion": "Neutral",
+      "EmotionValue": "50",
+      "ResponseNumber": "1"
+     }
+    }
+   },
+   {
+    "field_path": "Responses",
+    "op": "Add",
+    "compose": {
+     "type": "DialogResponse",
+     "fields": {
+      "Text": "No running. No hands over your cunt. If nobody's staring at it, it doesn't count.",
+      "Emotion": "Neutral",
+      "EmotionValue": "50",
+      "ResponseNumber": "2"
+     }
+    }
+   },
+   {
+    "field_path": "Flags.Flags",
+    "value": "Random"
+   },
+   {
+    "field_path": "PreviousDialog",
+    "value": "@_SLSRT_SH_OfferMK_02"
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "compose": {
+     "type": "ConditionFloat",
+     "fields": {
+      "CompareOperator": "EqualTo",
+      "ComparisonValue": "1"
+     },
+     "sets": [
+      {
+       "path": "Data",
+       "compose": {
+        "type": "GetGlobalValueConditionData",
+        "fields": {
+         "Global": "@_SLSRT_SH_Offer",
+         "RunOnType": "Subject"
+        }
+       }
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "compose": {
+     "type": "ConditionFloat",
+     "fields": {
+      "CompareOperator": "EqualTo",
+      "ComparisonValue": "0"
+     },
+     "sets": [
+      {
+       "path": "Data",
+       "compose": {
+        "type": "IsChildConditionData",
+        "fields": {
+         "RunOnType": "Subject"
+        }
+       }
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "LinkTo",
+    "op": "Add",
+    "value": "@_SLSRT_SH_Yes1MK"
+   },
+   {
+    "field_path": "LinkTo",
+    "op": "Add",
+    "value": "@_SLSRT_SH_Yes2MK"
+   },
+   {
+    "field_path": "LinkTo",
+    "op": "Add",
+    "value": "@_SLSRT_SH_SoftMK"
+   },
+   {
+    "field_path": "LinkTo",
+    "op": "Add",
+    "value": "@_SLSRT_SH_NoMK"
+   }
+  ]
+ },
+ {
+  "record_type": "DialogResponses",
+  "editorid": "_SLSRT_SH_OfferMK_04",
+  "parent": "01C578:SL Survival.esp",
+  "ops": [
+   {
+    "field_path": "Responses",
+    "op": "Add",
+    "compose": {
+     "type": "DialogResponse",
+     "fields": {
+      "Text": "They sell meat down at the market. Go and hang your tits out with the rest of it.",
+      "Emotion": "Neutral",
+      "EmotionValue": "50",
+      "ResponseNumber": "1"
+     }
+    }
+   },
+   {
+    "field_path": "Responses",
+    "op": "Add",
+    "compose": {
+     "type": "DialogResponse",
+     "fields": {
+      "Text": "Walk slowly, tits up, hands at your sides. Give the men time to pick which hole they'd want first.",
+      "Emotion": "Neutral",
+      "EmotionValue": "50",
+      "ResponseNumber": "2"
+     }
+    }
+   },
+   {
+    "field_path": "Flags.Flags",
+    "value": "Random"
+   },
+   {
+    "field_path": "PreviousDialog",
+    "value": "@_SLSRT_SH_OfferMK_03"
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "compose": {
+     "type": "ConditionFloat",
+     "fields": {
+      "CompareOperator": "EqualTo",
+      "ComparisonValue": "1"
+     },
+     "sets": [
+      {
+       "path": "Data",
+       "compose": {
+        "type": "GetGlobalValueConditionData",
+        "fields": {
+         "Global": "@_SLSRT_SH_Offer",
+         "RunOnType": "Subject"
+        }
+       }
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "compose": {
+     "type": "ConditionFloat",
+     "fields": {
+      "CompareOperator": "EqualTo",
+      "ComparisonValue": "0"
+     },
+     "sets": [
+      {
+       "path": "Data",
+       "compose": {
+        "type": "IsChildConditionData",
+        "fields": {
+         "RunOnType": "Subject"
+        }
+       }
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "LinkTo",
+    "op": "Add",
+    "value": "@_SLSRT_SH_Yes1MK"
+   },
+   {
+    "field_path": "LinkTo",
+    "op": "Add",
+    "value": "@_SLSRT_SH_Yes2MK"
+   },
+   {
+    "field_path": "LinkTo",
+    "op": "Add",
+    "value": "@_SLSRT_SH_SoftMK"
+   },
+   {
+    "field_path": "LinkTo",
+    "op": "Add",
+    "value": "@_SLSRT_SH_NoMK"
+   }
+  ]
+ },
+ {
+  "record_type": "DialogTopic",
+  "editorid": "_SLSRT_SH_Yes1SP",
+  "ops": [
+   {
+    "field_path": "Quest",
+    "value": "01C004:SL Survival.esp"
+   },
+   {
+    "field_path": "Subtype",
+    "value": "Custom"
+   },
+   {
+    "field_path": "Category",
+    "value": "Topic"
+   },
+   {
+    "field_path": "Priority",
+    "value": "50"
+   },
+   {
+    "field_path": "Branch",
+    "value": "01C006:SL Survival.esp"
+   },
+   {
+    "field_path": "Name",
+    "value": "I'll do it. I'll beg him to beat my arse."
+   }
+  ]
+ },
+ {
+  "record_type": "DialogTopic",
+  "editorid": "_SLSRT_SH_Yes2SP",
+  "ops": [
+   {
+    "field_path": "Quest",
+    "value": "01C004:SL Survival.esp"
+   },
+   {
+    "field_path": "Subtype",
+    "value": "Custom"
+   },
+   {
+    "field_path": "Category",
+    "value": "Topic"
+   },
+   {
+    "field_path": "Priority",
+    "value": "50"
+   },
+   {
+    "field_path": "Branch",
+    "value": "01C006:SL Survival.esp"
+   },
+   {
+    "field_path": "Name",
+    "value": "You want me to beg for it like a bitch? ...All right."
+   }
+  ]
+ },
+ {
+  "record_type": "DialogTopic",
+  "editorid": "_SLSRT_SH_SoftSP",
+  "ops": [
+   {
+    "field_path": "Quest",
+    "value": "01C004:SL Survival.esp"
+   },
+   {
+    "field_path": "Subtype",
+    "value": "Custom"
+   },
+   {
+    "field_path": "Category",
+    "value": "Topic"
+   },
+   {
+    "field_path": "Priority",
+    "value": "50"
+   },
+   {
+    "field_path": "Branch",
+    "value": "01C006:SL Survival.esp"
+   },
+   {
+    "field_path": "Name",
+    "value": "Couldn't you just smack my arse yourself, in private?"
+   }
+  ]
+ },
+ {
+  "record_type": "DialogTopic",
+  "editorid": "_SLSRT_SH_NoSP",
+  "ops": [
+   {
+    "field_path": "Quest",
+    "value": "01C004:SL Survival.esp"
+   },
+   {
+    "field_path": "Subtype",
+    "value": "Custom"
+   },
+   {
+    "field_path": "Category",
+    "value": "Topic"
+   },
+   {
+    "field_path": "Priority",
+    "value": "50"
+   },
+   {
+    "field_path": "Branch",
+    "value": "01C006:SL Survival.esp"
+   },
+   {
+    "field_path": "Name",
+    "value": "No. Go and smack your own arse, you pig."
+   }
+  ]
+ },
+ {
+  "record_type": "DialogResponses",
+  "editorid": "_SLSRT_SH_Yes1SP_01",
+  "parent": "_SLSRT_SH_Yes1SP",
+  "ops": [
+   {
+    "field_path": "Responses",
+    "op": "Add",
+    "compose": {
+     "type": "DialogResponse",
+     "fields": {
+      "Text": "Off you go, whore. And enjoy sitting down while you still can.",
+      "Emotion": "Neutral",
+      "EmotionValue": "50",
+      "ResponseNumber": "1"
+     }
+    }
+   },
+   {
+    "field_path": "Flags.Flags",
+    "value": "Goodbye, Random"
+   },
+   {
+    "field_path": "PreviousDialog",
+    "value": "0"
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "compose": {
+     "type": "ConditionFloat",
+     "fields": {
+      "CompareOperator": "EqualTo",
+      "ComparisonValue": "0"
+     },
+     "sets": [
+      {
+       "path": "Data",
+       "compose": {
+        "type": "IsChildConditionData",
+        "fields": {
+         "RunOnType": "Subject"
+        }
+       }
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "VirtualMachineAdapter",
+    "compose": {
+     "type": "DialogResponsesAdapter",
+     "fields": {
+      "Version": "5",
+      "ObjectFormat": "2"
+     },
+     "sets": [
+      {
+       "path": "Scripts",
+       "verb": "Add",
+       "compose": {
+        "type": "ScriptEntry",
+        "fields": {
+         "Name": "_SLSRT_TIF_Shame",
+         "Flags": "Local"
+        },
+        "sets": [
+         {
+          "path": "Properties",
+          "verb": "Add",
+          "compose": {
+           "type": "ScriptIntProperty",
+           "fields": {
+            "Name": "Choice",
+            "Flags": "Edited",
+            "Data": "2"
+           }
+          }
+         }
+        ]
+       }
+      },
+      {
+       "path": "ScriptFragments.FileName",
+       "value": "_SLSRT_TIF_Shame"
+      },
+      {
+       "path": "ScriptFragments.ExtraBindDataVersion",
+       "value": "2"
+      },
+      {
+       "path": "ScriptFragments.OnEnd",
+       "compose": {
+        "type": "ScriptFragment",
+        "fields": {
+         "ScriptName": "_SLSRT_TIF_Shame",
+         "FragmentName": "Fragment_0",
+         "ExtraBindDataVersion": "1"
+        }
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "record_type": "DialogResponses",
+  "editorid": "_SLSRT_SH_Yes1SP_02",
+  "parent": "_SLSRT_SH_Yes1SP",
+  "ops": [
+   {
+    "field_path": "Responses",
+    "op": "Add",
+    "compose": {
+     "type": "DialogResponse",
+     "fields": {
+      "Text": "That was quick. How many men have had their hands on that arse already, slut?",
+      "Emotion": "Neutral",
+      "EmotionValue": "50",
+      "ResponseNumber": "1"
+     }
+    }
+   },
+   {
+    "field_path": "Flags.Flags",
+    "value": "Goodbye, Random"
+   },
+   {
+    "field_path": "PreviousDialog",
+    "value": "@_SLSRT_SH_Yes1SP_01"
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "compose": {
+     "type": "ConditionFloat",
+     "fields": {
+      "CompareOperator": "EqualTo",
+      "ComparisonValue": "0"
+     },
+     "sets": [
+      {
+       "path": "Data",
+       "compose": {
+        "type": "IsChildConditionData",
+        "fields": {
+         "RunOnType": "Subject"
+        }
+       }
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "VirtualMachineAdapter",
+    "compose": {
+     "type": "DialogResponsesAdapter",
+     "fields": {
+      "Version": "5",
+      "ObjectFormat": "2"
+     },
+     "sets": [
+      {
+       "path": "Scripts",
+       "verb": "Add",
+       "compose": {
+        "type": "ScriptEntry",
+        "fields": {
+         "Name": "_SLSRT_TIF_Shame",
+         "Flags": "Local"
+        },
+        "sets": [
+         {
+          "path": "Properties",
+          "verb": "Add",
+          "compose": {
+           "type": "ScriptIntProperty",
+           "fields": {
+            "Name": "Choice",
+            "Flags": "Edited",
+            "Data": "2"
+           }
+          }
+         }
+        ]
+       }
+      },
+      {
+       "path": "ScriptFragments.FileName",
+       "value": "_SLSRT_TIF_Shame"
+      },
+      {
+       "path": "ScriptFragments.ExtraBindDataVersion",
+       "value": "2"
+      },
+      {
+       "path": "ScriptFragments.OnEnd",
+       "compose": {
+        "type": "ScriptFragment",
+        "fields": {
+         "ScriptName": "_SLSRT_TIF_Shame",
+         "FragmentName": "Fragment_0",
+         "ExtraBindDataVersion": "1"
+        }
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "record_type": "DialogResponses",
+  "editorid": "_SLSRT_SH_Yes2SP_01",
+  "parent": "_SLSRT_SH_Yes2SP",
+  "ops": [
+   {
+    "field_path": "Responses",
+    "op": "Add",
+    "compose": {
+     "type": "DialogResponse",
+     "fields": {
+      "Text": "Off you go, whore. And enjoy sitting down while you still can.",
+      "Emotion": "Neutral",
+      "EmotionValue": "50",
+      "ResponseNumber": "1"
+     }
+    }
+   },
+   {
+    "field_path": "Flags.Flags",
+    "value": "Goodbye, Random"
+   },
+   {
+    "field_path": "PreviousDialog",
+    "value": "0"
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "compose": {
+     "type": "ConditionFloat",
+     "fields": {
+      "CompareOperator": "EqualTo",
+      "ComparisonValue": "0"
+     },
+     "sets": [
+      {
+       "path": "Data",
+       "compose": {
+        "type": "IsChildConditionData",
+        "fields": {
+         "RunOnType": "Subject"
+        }
+       }
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "VirtualMachineAdapter",
+    "compose": {
+     "type": "DialogResponsesAdapter",
+     "fields": {
+      "Version": "5",
+      "ObjectFormat": "2"
+     },
+     "sets": [
+      {
+       "path": "Scripts",
+       "verb": "Add",
+       "compose": {
+        "type": "ScriptEntry",
+        "fields": {
+         "Name": "_SLSRT_TIF_Shame",
+         "Flags": "Local"
+        },
+        "sets": [
+         {
+          "path": "Properties",
+          "verb": "Add",
+          "compose": {
+           "type": "ScriptIntProperty",
+           "fields": {
+            "Name": "Choice",
+            "Flags": "Edited",
+            "Data": "2"
+           }
+          }
+         }
+        ]
+       }
+      },
+      {
+       "path": "ScriptFragments.FileName",
+       "value": "_SLSRT_TIF_Shame"
+      },
+      {
+       "path": "ScriptFragments.ExtraBindDataVersion",
+       "value": "2"
+      },
+      {
+       "path": "ScriptFragments.OnEnd",
+       "compose": {
+        "type": "ScriptFragment",
+        "fields": {
+         "ScriptName": "_SLSRT_TIF_Shame",
+         "FragmentName": "Fragment_0",
+         "ExtraBindDataVersion": "1"
+        }
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "record_type": "DialogResponses",
+  "editorid": "_SLSRT_SH_Yes2SP_02",
+  "parent": "_SLSRT_SH_Yes2SP",
+  "ops": [
+   {
+    "field_path": "Responses",
+    "op": "Add",
+    "compose": {
+     "type": "DialogResponse",
+     "fields": {
+      "Text": "That was quick. How many men have had their hands on that arse already, slut?",
+      "Emotion": "Neutral",
+      "EmotionValue": "50",
+      "ResponseNumber": "1"
+     }
+    }
+   },
+   {
+    "field_path": "Flags.Flags",
+    "value": "Goodbye, Random"
+   },
+   {
+    "field_path": "PreviousDialog",
+    "value": "@_SLSRT_SH_Yes2SP_01"
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "compose": {
+     "type": "ConditionFloat",
+     "fields": {
+      "CompareOperator": "EqualTo",
+      "ComparisonValue": "0"
+     },
+     "sets": [
+      {
+       "path": "Data",
+       "compose": {
+        "type": "IsChildConditionData",
+        "fields": {
+         "RunOnType": "Subject"
+        }
+       }
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "VirtualMachineAdapter",
+    "compose": {
+     "type": "DialogResponsesAdapter",
+     "fields": {
+      "Version": "5",
+      "ObjectFormat": "2"
+     },
+     "sets": [
+      {
+       "path": "Scripts",
+       "verb": "Add",
+       "compose": {
+        "type": "ScriptEntry",
+        "fields": {
+         "Name": "_SLSRT_TIF_Shame",
+         "Flags": "Local"
+        },
+        "sets": [
+         {
+          "path": "Properties",
+          "verb": "Add",
+          "compose": {
+           "type": "ScriptIntProperty",
+           "fields": {
+            "Name": "Choice",
+            "Flags": "Edited",
+            "Data": "2"
+           }
+          }
+         }
+        ]
+       }
+      },
+      {
+       "path": "ScriptFragments.FileName",
+       "value": "_SLSRT_TIF_Shame"
+      },
+      {
+       "path": "ScriptFragments.ExtraBindDataVersion",
+       "value": "2"
+      },
+      {
+       "path": "ScriptFragments.OnEnd",
+       "compose": {
+        "type": "ScriptFragment",
+        "fields": {
+         "ScriptName": "_SLSRT_TIF_Shame",
+         "FragmentName": "Fragment_0",
+         "ExtraBindDataVersion": "1"
+        }
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "record_type": "DialogResponses",
+  "editorid": "_SLSRT_SH_SoftSP_01",
+  "parent": "_SLSRT_SH_SoftSP",
+  "ops": [
+   {
+    "field_path": "Responses",
+    "op": "Add",
+    "compose": {
+     "type": "DialogResponse",
+     "fields": {
+      "Text": "And dirty my hands on you? No, bitch. A guard. Out in the street, where they can all watch.",
+      "Emotion": "Neutral",
+      "EmotionValue": "50",
+      "ResponseNumber": "1"
+     }
+    }
+   },
+   {
+    "field_path": "Flags.Flags",
+    "value": "Random"
+   },
+   {
+    "field_path": "PreviousDialog",
+    "value": "0"
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "compose": {
+     "type": "ConditionFloat",
+     "fields": {
+      "CompareOperator": "EqualTo",
+      "ComparisonValue": "0"
+     },
+     "sets": [
+      {
+       "path": "Data",
+       "compose": {
+        "type": "IsChildConditionData",
+        "fields": {
+         "RunOnType": "Subject"
+        }
+       }
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "LinkTo",
+    "op": "Add",
+    "value": "@_SLSRT_SH_Yes1SP"
+   },
+   {
+    "field_path": "LinkTo",
+    "op": "Add",
+    "value": "@_SLSRT_SH_NoSP"
+   }
+  ]
+ },
+ {
+  "record_type": "DialogResponses",
+  "editorid": "_SLSRT_SH_SoftSP_02",
+  "parent": "_SLSRT_SH_SoftSP",
+  "ops": [
+   {
+    "field_path": "Responses",
+    "op": "Add",
+    "compose": {
+     "type": "DialogResponse",
+     "fields": {
+      "Text": "You'd cream yourself, wouldn't you? No, slut. Go and beg a guard.",
+      "Emotion": "Neutral",
+      "EmotionValue": "50",
+      "ResponseNumber": "1"
+     }
+    }
+   },
+   {
+    "field_path": "Flags.Flags",
+    "value": "Random"
+   },
+   {
+    "field_path": "PreviousDialog",
+    "value": "@_SLSRT_SH_SoftSP_01"
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "compose": {
+     "type": "ConditionFloat",
+     "fields": {
+      "CompareOperator": "EqualTo",
+      "ComparisonValue": "0"
+     },
+     "sets": [
+      {
+       "path": "Data",
+       "compose": {
+        "type": "IsChildConditionData",
+        "fields": {
+         "RunOnType": "Subject"
+        }
+       }
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "LinkTo",
+    "op": "Add",
+    "value": "@_SLSRT_SH_Yes1SP"
+   },
+   {
+    "field_path": "LinkTo",
+    "op": "Add",
+    "value": "@_SLSRT_SH_NoSP"
+   }
+  ]
+ },
+ {
+  "record_type": "DialogResponses",
+  "editorid": "_SLSRT_SH_NoSP_01",
+  "parent": "_SLSRT_SH_NoSP",
+  "ops": [
+   {
+    "field_path": "Responses",
+    "op": "Add",
+    "compose": {
+     "type": "DialogResponse",
+     "fields": {
+      "Text": "Too good for it, are you? You're a beggar with a cunt, nothing more. Fuck off.",
+      "Emotion": "Neutral",
+      "EmotionValue": "50",
+      "ResponseNumber": "1"
+     }
+    }
+   },
+   {
+    "field_path": "Flags.Flags",
+    "value": "Goodbye, Random"
+   },
+   {
+    "field_path": "PreviousDialog",
+    "value": "0"
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "compose": {
+     "type": "ConditionFloat",
+     "fields": {
+      "CompareOperator": "EqualTo",
+      "ComparisonValue": "0"
+     },
+     "sets": [
+      {
+       "path": "Data",
+       "compose": {
+        "type": "IsChildConditionData",
+        "fields": {
+         "RunOnType": "Subject"
+        }
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "record_type": "DialogResponses",
+  "editorid": "_SLSRT_SH_NoSP_02",
+  "parent": "_SLSRT_SH_NoSP",
+  "ops": [
+   {
+    "field_path": "Responses",
+    "op": "Add",
+    "compose": {
+     "type": "DialogResponse",
+     "fields": {
+      "Text": "Keep your pride, then, bitch. See how it tastes when you're starving.",
+      "Emotion": "Neutral",
+      "EmotionValue": "50",
+      "ResponseNumber": "1"
+     }
+    }
+   },
+   {
+    "field_path": "Flags.Flags",
+    "value": "Goodbye, Random"
+   },
+   {
+    "field_path": "PreviousDialog",
+    "value": "@_SLSRT_SH_NoSP_01"
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "compose": {
+     "type": "ConditionFloat",
+     "fields": {
+      "CompareOperator": "EqualTo",
+      "ComparisonValue": "0"
+     },
+     "sets": [
+      {
+       "path": "Data",
+       "compose": {
+        "type": "IsChildConditionData",
+        "fields": {
+         "RunOnType": "Subject"
+        }
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "record_type": "DialogResponses",
+  "editorid": "_SLSRT_SH_OfferSP_01",
+  "parent": "01C578:SL Survival.esp",
+  "ops": [
+   {
+    "field_path": "Responses",
+    "op": "Add",
+    "compose": {
+     "type": "DialogResponse",
+     "fields": {
+      "Text": "Go and find a guard, slut, and beg him to beat your fat arse raw. Beg properly. I'll know if you didn't.",
+      "Emotion": "Neutral",
+      "EmotionValue": "50",
+      "ResponseNumber": "1"
+     }
+    }
+   },
+   {
+    "field_path": "Responses",
+    "op": "Add",
+    "compose": {
+     "type": "DialogResponse",
+     "fields": {
+      "Text": "And say it loud, cunt. I want the whole street to hear what you're begging for.",
+      "Emotion": "Neutral",
+      "EmotionValue": "50",
+      "ResponseNumber": "2"
+     }
+    }
+   },
+   {
+    "field_path": "Flags.Flags",
+    "value": "Random"
+   },
+   {
+    "field_path": "PreviousDialog",
+    "value": "@_SLSRT_SH_OfferMK_04"
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "compose": {
+     "type": "ConditionFloat",
+     "fields": {
+      "CompareOperator": "EqualTo",
+      "ComparisonValue": "2"
+     },
+     "sets": [
+      {
+       "path": "Data",
+       "compose": {
+        "type": "GetGlobalValueConditionData",
+        "fields": {
+         "Global": "@_SLSRT_SH_Offer",
+         "RunOnType": "Subject"
+        }
+       }
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "compose": {
+     "type": "ConditionFloat",
+     "fields": {
+      "CompareOperator": "EqualTo",
+      "ComparisonValue": "0"
+     },
+     "sets": [
+      {
+       "path": "Data",
+       "compose": {
+        "type": "IsChildConditionData",
+        "fields": {
+         "RunOnType": "Subject"
+        }
+       }
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "LinkTo",
+    "op": "Add",
+    "value": "@_SLSRT_SH_Yes1SP"
+   },
+   {
+    "field_path": "LinkTo",
+    "op": "Add",
+    "value": "@_SLSRT_SH_Yes2SP"
+   },
+   {
+    "field_path": "LinkTo",
+    "op": "Add",
+    "value": "@_SLSRT_SH_SoftSP"
+   },
+   {
+    "field_path": "LinkTo",
+    "op": "Add",
+    "value": "@_SLSRT_SH_NoSP"
+   }
+  ]
+ },
+ {
+  "record_type": "DialogResponses",
+  "editorid": "_SLSRT_SH_OfferSP_02",
+  "parent": "01C578:SL Survival.esp",
+  "ops": [
+   {
+    "field_path": "Responses",
+    "op": "Add",
+    "compose": {
+     "type": "DialogResponse",
+     "fields": {
+      "Text": "You look like a bitch who needs her arse thrashed. Go and beg a guard to do it. Then we'll talk.",
+      "Emotion": "Neutral",
+      "EmotionValue": "50",
+      "ResponseNumber": "1"
+     }
+    }
+   },
+   {
+    "field_path": "Responses",
+    "op": "Add",
+    "compose": {
+     "type": "DialogResponse",
+     "fields": {
+      "Text": "And when your arse is burning, you thank him for it. Like a good little whore.",
+      "Emotion": "Neutral",
+      "EmotionValue": "50",
+      "ResponseNumber": "2"
+     }
+    }
+   },
+   {
+    "field_path": "Flags.Flags",
+    "value": "Random"
+   },
+   {
+    "field_path": "PreviousDialog",
+    "value": "@_SLSRT_SH_OfferSP_01"
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "compose": {
+     "type": "ConditionFloat",
+     "fields": {
+      "CompareOperator": "EqualTo",
+      "ComparisonValue": "2"
+     },
+     "sets": [
+      {
+       "path": "Data",
+       "compose": {
+        "type": "GetGlobalValueConditionData",
+        "fields": {
+         "Global": "@_SLSRT_SH_Offer",
+         "RunOnType": "Subject"
+        }
+       }
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "compose": {
+     "type": "ConditionFloat",
+     "fields": {
+      "CompareOperator": "EqualTo",
+      "ComparisonValue": "0"
+     },
+     "sets": [
+      {
+       "path": "Data",
+       "compose": {
+        "type": "IsChildConditionData",
+        "fields": {
+         "RunOnType": "Subject"
+        }
+       }
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "LinkTo",
+    "op": "Add",
+    "value": "@_SLSRT_SH_Yes1SP"
+   },
+   {
+    "field_path": "LinkTo",
+    "op": "Add",
+    "value": "@_SLSRT_SH_Yes2SP"
+   },
+   {
+    "field_path": "LinkTo",
+    "op": "Add",
+    "value": "@_SLSRT_SH_SoftSP"
+   },
+   {
+    "field_path": "LinkTo",
+    "op": "Add",
+    "value": "@_SLSRT_SH_NoSP"
+   }
+  ]
+ },
+ {
+  "record_type": "DialogResponses",
+  "editorid": "_SLSRT_SH_OfferSP_03",
+  "parent": "01C578:SL Survival.esp",
+  "ops": [
+   {
+    "field_path": "Responses",
+    "op": "Add",
+    "compose": {
+     "type": "DialogResponse",
+     "fields": {
+      "Text": "Keep your coin. Walk up to a guard and tell him you're a worthless whore who needs a beating.",
+      "Emotion": "Neutral",
+      "EmotionValue": "50",
+      "ResponseNumber": "1"
+     }
+    }
+   },
+   {
+    "field_path": "Responses",
+    "op": "Add",
+    "compose": {
+     "type": "DialogResponse",
+     "fields": {
+      "Text": "And say it loud, cunt. I want the whole street to hear what you're begging for.",
+      "Emotion": "Neutral",
+      "EmotionValue": "50",
+      "ResponseNumber": "2"
+     }
+    }
+   },
+   {
+    "field_path": "Flags.Flags",
+    "value": "Random"
+   },
+   {
+    "field_path": "PreviousDialog",
+    "value": "@_SLSRT_SH_OfferSP_02"
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "compose": {
+     "type": "ConditionFloat",
+     "fields": {
+      "CompareOperator": "EqualTo",
+      "ComparisonValue": "2"
+     },
+     "sets": [
+      {
+       "path": "Data",
+       "compose": {
+        "type": "GetGlobalValueConditionData",
+        "fields": {
+         "Global": "@_SLSRT_SH_Offer",
+         "RunOnType": "Subject"
+        }
+       }
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "compose": {
+     "type": "ConditionFloat",
+     "fields": {
+      "CompareOperator": "EqualTo",
+      "ComparisonValue": "0"
+     },
+     "sets": [
+      {
+       "path": "Data",
+       "compose": {
+        "type": "IsChildConditionData",
+        "fields": {
+         "RunOnType": "Subject"
+        }
+       }
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "LinkTo",
+    "op": "Add",
+    "value": "@_SLSRT_SH_Yes1SP"
+   },
+   {
+    "field_path": "LinkTo",
+    "op": "Add",
+    "value": "@_SLSRT_SH_Yes2SP"
+   },
+   {
+    "field_path": "LinkTo",
+    "op": "Add",
+    "value": "@_SLSRT_SH_SoftSP"
+   },
+   {
+    "field_path": "LinkTo",
+    "op": "Add",
+    "value": "@_SLSRT_SH_NoSP"
+   }
+  ]
+ },
+ {
+  "record_type": "DialogResponses",
+  "editorid": "_SLSRT_SH_OfferSP_04",
+  "parent": "01C578:SL Survival.esp",
+  "ops": [
+   {
+    "field_path": "Responses",
+    "op": "Add",
+    "compose": {
+     "type": "DialogResponse",
+     "fields": {
+      "Text": "The guards get so bored on watch. Go and stick your arse out for one and beg him to smack it. In those words.",
+      "Emotion": "Neutral",
+      "EmotionValue": "50",
+      "ResponseNumber": "1"
+     }
+    }
+   },
+   {
+    "field_path": "Responses",
+    "op": "Add",
+    "compose": {
+     "type": "DialogResponse",
+     "fields": {
+      "Text": "And when your arse is burning, you thank him for it. Like a good little whore.",
+      "Emotion": "Neutral",
+      "EmotionValue": "50",
+      "ResponseNumber": "2"
+     }
+    }
+   },
+   {
+    "field_path": "Flags.Flags",
+    "value": "Random"
+   },
+   {
+    "field_path": "PreviousDialog",
+    "value": "@_SLSRT_SH_OfferSP_03"
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "compose": {
+     "type": "ConditionFloat",
+     "fields": {
+      "CompareOperator": "EqualTo",
+      "ComparisonValue": "2"
+     },
+     "sets": [
+      {
+       "path": "Data",
+       "compose": {
+        "type": "GetGlobalValueConditionData",
+        "fields": {
+         "Global": "@_SLSRT_SH_Offer",
+         "RunOnType": "Subject"
+        }
+       }
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "compose": {
+     "type": "ConditionFloat",
+     "fields": {
+      "CompareOperator": "EqualTo",
+      "ComparisonValue": "0"
+     },
+     "sets": [
+      {
+       "path": "Data",
+       "compose": {
+        "type": "IsChildConditionData",
+        "fields": {
+         "RunOnType": "Subject"
+        }
+       }
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "LinkTo",
+    "op": "Add",
+    "value": "@_SLSRT_SH_Yes1SP"
+   },
+   {
+    "field_path": "LinkTo",
+    "op": "Add",
+    "value": "@_SLSRT_SH_Yes2SP"
+   },
+   {
+    "field_path": "LinkTo",
+    "op": "Add",
+    "value": "@_SLSRT_SH_SoftSP"
+   },
+   {
+    "field_path": "LinkTo",
+    "op": "Add",
+    "value": "@_SLSRT_SH_NoSP"
+   }
+  ]
+ },
+ {
+  "record_type": "DialogTopic",
+  "editorid": "_SLSRT_SH_DoneMK",
+  "ops": [
+   {
+    "field_path": "Quest",
+    "value": "@_SLSRT_Shame"
+   },
+   {
+    "field_path": "Subtype",
+    "value": "Custom"
+   },
+   {
+    "field_path": "Category",
+    "value": "Topic"
+   },
+   {
+    "field_path": "Priority",
+    "value": "50"
+   },
+   {
+    "field_path": "Name",
+    "value": "I did it. The whole market saw my tits and my cunt."
+   }
+  ]
+ },
+ {
+  "record_type": "DialogBranch",
+  "editorid": "_SLSRT_SH_DoneMKBranch",
+  "ops": [
+   {
+    "field_path": "Quest",
+    "value": "@_SLSRT_Shame"
+   },
+   {
+    "field_path": "Flags",
+    "value": "TopLevel"
+   },
+   {
+    "field_path": "StartingTopic",
+    "value": "@_SLSRT_SH_DoneMK"
+   }
+  ]
+ },
+ {
+  "record_type": "DialogTopic",
+  "editorid": "_SLSRT_SH_Ans1MK",
+  "ops": [
+   {
+    "field_path": "Quest",
+    "value": "@_SLSRT_Shame"
+   },
+   {
+    "field_path": "Subtype",
+    "value": "Custom"
+   },
+   {
+    "field_path": "Category",
+    "value": "Topic"
+   },
+   {
+    "field_path": "Priority",
+    "value": "50"
+   },
+   {
+    "field_path": "Branch",
+    "value": "@_SLSRT_SH_DoneMKBranch"
+   },
+   {
+    "field_path": "Name",
+    "value": "I felt like a cheap piece of meat."
+   }
+  ]
+ },
+ {
+  "record_type": "DialogResponses",
+  "editorid": "_SLSRT_SH_Ans1MK_01",
+  "parent": "_SLSRT_SH_Ans1MK",
+  "ops": [
+   {
+    "field_path": "Responses",
+    "op": "Add",
+    "compose": {
+     "type": "DialogResponse",
+     "fields": {
+      "Text": "That's because you are one, cunt. Now the whole town knows it too.",
+      "Emotion": "Neutral",
+      "EmotionValue": "50",
+      "ResponseNumber": "1"
+     }
+    }
+   },
+   {
+    "field_path": "Responses",
+    "op": "Add",
+    "compose": {
+     "type": "DialogResponse",
+     "fields": {
+      "Text": "Here, slut. You earned it with your tits, like everything else you own.",
+      "Emotion": "Neutral",
+      "EmotionValue": "50",
+      "ResponseNumber": "2"
+     }
+    }
+   },
+   {
+    "field_path": "Flags.Flags",
+    "value": "Goodbye, Random"
+   },
+   {
+    "field_path": "PreviousDialog",
+    "value": "0"
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "compose": {
+     "type": "ConditionFloat",
+     "fields": {
+      "CompareOperator": "EqualTo",
+      "ComparisonValue": "1"
+     },
+     "sets": [
+      {
+       "path": "Data",
+       "compose": {
+        "type": "GetIsAliasRefConditionData",
+        "fields": {
+         "ReferenceAliasIndex": "0",
+         "RunOnType": "Subject"
+        }
+       }
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "compose": {
+     "type": "ConditionFloat",
+     "fields": {
+      "CompareOperator": "EqualTo",
+      "ComparisonValue": "0"
+     },
+     "sets": [
+      {
+       "path": "Data",
+       "compose": {
+        "type": "IsChildConditionData",
+        "fields": {
+         "RunOnType": "Subject"
+        }
+       }
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "VirtualMachineAdapter",
+    "compose": {
+     "type": "DialogResponsesAdapter",
+     "fields": {
+      "Version": "5",
+      "ObjectFormat": "2"
+     },
+     "sets": [
+      {
+       "path": "Scripts",
+       "verb": "Add",
+       "compose": {
+        "type": "ScriptEntry",
+        "fields": {
+         "Name": "_SLSRT_TIF_Shame",
+         "Flags": "Local"
+        },
+        "sets": [
+         {
+          "path": "Properties",
+          "verb": "Add",
+          "compose": {
+           "type": "ScriptIntProperty",
+           "fields": {
+            "Name": "Choice",
+            "Flags": "Edited",
+            "Data": "11"
+           }
+          }
+         }
+        ]
+       }
+      },
+      {
+       "path": "ScriptFragments.FileName",
+       "value": "_SLSRT_TIF_Shame"
+      },
+      {
+       "path": "ScriptFragments.ExtraBindDataVersion",
+       "value": "2"
+      },
+      {
+       "path": "ScriptFragments.OnEnd",
+       "compose": {
+        "type": "ScriptFragment",
+        "fields": {
+         "ScriptName": "_SLSRT_TIF_Shame",
+         "FragmentName": "Fragment_0",
+         "ExtraBindDataVersion": "1"
+        }
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "record_type": "DialogResponses",
+  "editorid": "_SLSRT_SH_Ans1MK_02",
+  "parent": "_SLSRT_SH_Ans1MK",
+  "ops": [
+   {
+    "field_path": "Responses",
+    "op": "Add",
+    "compose": {
+     "type": "DialogResponse",
+     "fields": {
+      "Text": "That's because you are one, cunt. Now the whole town knows it too.",
+      "Emotion": "Neutral",
+      "EmotionValue": "50",
+      "ResponseNumber": "1"
+     }
+    }
+   },
+   {
+    "field_path": "Responses",
+    "op": "Add",
+    "compose": {
+     "type": "DialogResponse",
+     "fields": {
+      "Text": "Take it and piss off. Next time you'll do that lap on your hands and knees.",
+      "Emotion": "Neutral",
+      "EmotionValue": "50",
+      "ResponseNumber": "2"
+     }
+    }
+   },
+   {
+    "field_path": "Flags.Flags",
+    "value": "Goodbye, Random"
+   },
+   {
+    "field_path": "PreviousDialog",
+    "value": "@_SLSRT_SH_Ans1MK_01"
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "compose": {
+     "type": "ConditionFloat",
+     "fields": {
+      "CompareOperator": "EqualTo",
+      "ComparisonValue": "1"
+     },
+     "sets": [
+      {
+       "path": "Data",
+       "compose": {
+        "type": "GetIsAliasRefConditionData",
+        "fields": {
+         "ReferenceAliasIndex": "0",
+         "RunOnType": "Subject"
+        }
+       }
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "compose": {
+     "type": "ConditionFloat",
+     "fields": {
+      "CompareOperator": "EqualTo",
+      "ComparisonValue": "0"
+     },
+     "sets": [
+      {
+       "path": "Data",
+       "compose": {
+        "type": "IsChildConditionData",
+        "fields": {
+         "RunOnType": "Subject"
+        }
+       }
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "VirtualMachineAdapter",
+    "compose": {
+     "type": "DialogResponsesAdapter",
+     "fields": {
+      "Version": "5",
+      "ObjectFormat": "2"
+     },
+     "sets": [
+      {
+       "path": "Scripts",
+       "verb": "Add",
+       "compose": {
+        "type": "ScriptEntry",
+        "fields": {
+         "Name": "_SLSRT_TIF_Shame",
+         "Flags": "Local"
+        },
+        "sets": [
+         {
+          "path": "Properties",
+          "verb": "Add",
+          "compose": {
+           "type": "ScriptIntProperty",
+           "fields": {
+            "Name": "Choice",
+            "Flags": "Edited",
+            "Data": "11"
+           }
+          }
+         }
+        ]
+       }
+      },
+      {
+       "path": "ScriptFragments.FileName",
+       "value": "_SLSRT_TIF_Shame"
+      },
+      {
+       "path": "ScriptFragments.ExtraBindDataVersion",
+       "value": "2"
+      },
+      {
+       "path": "ScriptFragments.OnEnd",
+       "compose": {
+        "type": "ScriptFragment",
+        "fields": {
+         "ScriptName": "_SLSRT_TIF_Shame",
+         "FragmentName": "Fragment_0",
+         "ExtraBindDataVersion": "1"
+        }
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "record_type": "DialogTopic",
+  "editorid": "_SLSRT_SH_Ans2MK",
+  "ops": [
+   {
+    "field_path": "Quest",
+    "value": "@_SLSRT_Shame"
+   },
+   {
+    "field_path": "Subtype",
+    "value": "Custom"
+   },
+   {
+    "field_path": "Category",
+    "value": "Topic"
+   },
+   {
+    "field_path": "Priority",
+    "value": "50"
+   },
+   {
+    "field_path": "Branch",
+    "value": "@_SLSRT_SH_DoneMKBranch"
+   },
+   {
+    "field_path": "Name",
+    "value": "I got wet. I wanted them to keep staring."
+   }
+  ]
+ },
+ {
+  "record_type": "DialogResponses",
+  "editorid": "_SLSRT_SH_Ans2MK_01",
+  "parent": "_SLSRT_SH_Ans2MK",
+  "ops": [
+   {
+    "field_path": "Responses",
+    "op": "Add",
+    "compose": {
+     "type": "DialogResponse",
+     "fields": {
+      "Text": "Of course you did, you filthy slut. They could see it running down your thighs.",
+      "Emotion": "Neutral",
+      "EmotionValue": "50",
+      "ResponseNumber": "1"
+     }
+    }
+   },
+   {
+    "field_path": "Responses",
+    "op": "Add",
+    "compose": {
+     "type": "DialogResponse",
+     "fields": {
+      "Text": "Here, slut. You earned it with your tits, like everything else you own.",
+      "Emotion": "Neutral",
+      "EmotionValue": "50",
+      "ResponseNumber": "2"
+     }
+    }
+   },
+   {
+    "field_path": "Flags.Flags",
+    "value": "Goodbye, Random"
+   },
+   {
+    "field_path": "PreviousDialog",
+    "value": "0"
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "compose": {
+     "type": "ConditionFloat",
+     "fields": {
+      "CompareOperator": "EqualTo",
+      "ComparisonValue": "1"
+     },
+     "sets": [
+      {
+       "path": "Data",
+       "compose": {
+        "type": "GetIsAliasRefConditionData",
+        "fields": {
+         "ReferenceAliasIndex": "0",
+         "RunOnType": "Subject"
+        }
+       }
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "compose": {
+     "type": "ConditionFloat",
+     "fields": {
+      "CompareOperator": "EqualTo",
+      "ComparisonValue": "0"
+     },
+     "sets": [
+      {
+       "path": "Data",
+       "compose": {
+        "type": "IsChildConditionData",
+        "fields": {
+         "RunOnType": "Subject"
+        }
+       }
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "VirtualMachineAdapter",
+    "compose": {
+     "type": "DialogResponsesAdapter",
+     "fields": {
+      "Version": "5",
+      "ObjectFormat": "2"
+     },
+     "sets": [
+      {
+       "path": "Scripts",
+       "verb": "Add",
+       "compose": {
+        "type": "ScriptEntry",
+        "fields": {
+         "Name": "_SLSRT_TIF_Shame",
+         "Flags": "Local"
+        },
+        "sets": [
+         {
+          "path": "Properties",
+          "verb": "Add",
+          "compose": {
+           "type": "ScriptIntProperty",
+           "fields": {
+            "Name": "Choice",
+            "Flags": "Edited",
+            "Data": "11"
+           }
+          }
+         }
+        ]
+       }
+      },
+      {
+       "path": "ScriptFragments.FileName",
+       "value": "_SLSRT_TIF_Shame"
+      },
+      {
+       "path": "ScriptFragments.ExtraBindDataVersion",
+       "value": "2"
+      },
+      {
+       "path": "ScriptFragments.OnEnd",
+       "compose": {
+        "type": "ScriptFragment",
+        "fields": {
+         "ScriptName": "_SLSRT_TIF_Shame",
+         "FragmentName": "Fragment_0",
+         "ExtraBindDataVersion": "1"
+        }
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "record_type": "DialogResponses",
+  "editorid": "_SLSRT_SH_Ans2MK_02",
+  "parent": "_SLSRT_SH_Ans2MK",
+  "ops": [
+   {
+    "field_path": "Responses",
+    "op": "Add",
+    "compose": {
+     "type": "DialogResponse",
+     "fields": {
+      "Text": "Of course you did, you filthy slut. They could see it running down your thighs.",
+      "Emotion": "Neutral",
+      "EmotionValue": "50",
+      "ResponseNumber": "1"
+     }
+    }
+   },
+   {
+    "field_path": "Responses",
+    "op": "Add",
+    "compose": {
+     "type": "DialogResponse",
+     "fields": {
+      "Text": "Take it and piss off. Next time you'll do that lap on your hands and knees.",
+      "Emotion": "Neutral",
+      "EmotionValue": "50",
+      "ResponseNumber": "2"
+     }
+    }
+   },
+   {
+    "field_path": "Flags.Flags",
+    "value": "Goodbye, Random"
+   },
+   {
+    "field_path": "PreviousDialog",
+    "value": "@_SLSRT_SH_Ans2MK_01"
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "compose": {
+     "type": "ConditionFloat",
+     "fields": {
+      "CompareOperator": "EqualTo",
+      "ComparisonValue": "1"
+     },
+     "sets": [
+      {
+       "path": "Data",
+       "compose": {
+        "type": "GetIsAliasRefConditionData",
+        "fields": {
+         "ReferenceAliasIndex": "0",
+         "RunOnType": "Subject"
+        }
+       }
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "compose": {
+     "type": "ConditionFloat",
+     "fields": {
+      "CompareOperator": "EqualTo",
+      "ComparisonValue": "0"
+     },
+     "sets": [
+      {
+       "path": "Data",
+       "compose": {
+        "type": "IsChildConditionData",
+        "fields": {
+         "RunOnType": "Subject"
+        }
+       }
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "VirtualMachineAdapter",
+    "compose": {
+     "type": "DialogResponsesAdapter",
+     "fields": {
+      "Version": "5",
+      "ObjectFormat": "2"
+     },
+     "sets": [
+      {
+       "path": "Scripts",
+       "verb": "Add",
+       "compose": {
+        "type": "ScriptEntry",
+        "fields": {
+         "Name": "_SLSRT_TIF_Shame",
+         "Flags": "Local"
+        },
+        "sets": [
+         {
+          "path": "Properties",
+          "verb": "Add",
+          "compose": {
+           "type": "ScriptIntProperty",
+           "fields": {
+            "Name": "Choice",
+            "Flags": "Edited",
+            "Data": "11"
+           }
+          }
+         }
+        ]
+       }
+      },
+      {
+       "path": "ScriptFragments.FileName",
+       "value": "_SLSRT_TIF_Shame"
+      },
+      {
+       "path": "ScriptFragments.ExtraBindDataVersion",
+       "value": "2"
+      },
+      {
+       "path": "ScriptFragments.OnEnd",
+       "compose": {
+        "type": "ScriptFragment",
+        "fields": {
+         "ScriptName": "_SLSRT_TIF_Shame",
+         "FragmentName": "Fragment_0",
+         "ExtraBindDataVersion": "1"
+        }
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "record_type": "DialogTopic",
+  "editorid": "_SLSRT_SH_Ans3MK",
+  "ops": [
+   {
+    "field_path": "Quest",
+    "value": "@_SLSRT_Shame"
+   },
+   {
+    "field_path": "Subtype",
+    "value": "Custom"
+   },
+   {
+    "field_path": "Category",
+    "value": "Topic"
+   },
+   {
+    "field_path": "Priority",
+    "value": "50"
+   },
+   {
+    "field_path": "Branch",
+    "value": "@_SLSRT_SH_DoneMKBranch"
+   },
+   {
+    "field_path": "Name",
+    "value": "Just give me what you promised, you pig."
+   }
+  ]
+ },
+ {
+  "record_type": "DialogResponses",
+  "editorid": "_SLSRT_SH_Ans3MK_01",
+  "parent": "_SLSRT_SH_Ans3MK",
+  "ops": [
+   {
+    "field_path": "Responses",
+    "op": "Add",
+    "compose": {
+     "type": "DialogResponse",
+     "fields": {
+      "Text": "Ha! Flashing her cunt at the fishmonger an hour ago, and now the whore gives orders.",
+      "Emotion": "Neutral",
+      "EmotionValue": "50",
+      "ResponseNumber": "1"
+     }
+    }
+   },
+   {
+    "field_path": "Responses",
+    "op": "Add",
+    "compose": {
+     "type": "DialogResponse",
+     "fields": {
+      "Text": "Here, slut. You earned it with your tits, like everything else you own.",
+      "Emotion": "Neutral",
+      "EmotionValue": "50",
+      "ResponseNumber": "2"
+     }
+    }
+   },
+   {
+    "field_path": "Flags.Flags",
+    "value": "Goodbye, Random"
+   },
+   {
+    "field_path": "PreviousDialog",
+    "value": "0"
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "compose": {
+     "type": "ConditionFloat",
+     "fields": {
+      "CompareOperator": "EqualTo",
+      "ComparisonValue": "1"
+     },
+     "sets": [
+      {
+       "path": "Data",
+       "compose": {
+        "type": "GetIsAliasRefConditionData",
+        "fields": {
+         "ReferenceAliasIndex": "0",
+         "RunOnType": "Subject"
+        }
+       }
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "compose": {
+     "type": "ConditionFloat",
+     "fields": {
+      "CompareOperator": "EqualTo",
+      "ComparisonValue": "0"
+     },
+     "sets": [
+      {
+       "path": "Data",
+       "compose": {
+        "type": "IsChildConditionData",
+        "fields": {
+         "RunOnType": "Subject"
+        }
+       }
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "VirtualMachineAdapter",
+    "compose": {
+     "type": "DialogResponsesAdapter",
+     "fields": {
+      "Version": "5",
+      "ObjectFormat": "2"
+     },
+     "sets": [
+      {
+       "path": "Scripts",
+       "verb": "Add",
+       "compose": {
+        "type": "ScriptEntry",
+        "fields": {
+         "Name": "_SLSRT_TIF_Shame",
+         "Flags": "Local"
+        },
+        "sets": [
+         {
+          "path": "Properties",
+          "verb": "Add",
+          "compose": {
+           "type": "ScriptIntProperty",
+           "fields": {
+            "Name": "Choice",
+            "Flags": "Edited",
+            "Data": "11"
+           }
+          }
+         }
+        ]
+       }
+      },
+      {
+       "path": "ScriptFragments.FileName",
+       "value": "_SLSRT_TIF_Shame"
+      },
+      {
+       "path": "ScriptFragments.ExtraBindDataVersion",
+       "value": "2"
+      },
+      {
+       "path": "ScriptFragments.OnEnd",
+       "compose": {
+        "type": "ScriptFragment",
+        "fields": {
+         "ScriptName": "_SLSRT_TIF_Shame",
+         "FragmentName": "Fragment_0",
+         "ExtraBindDataVersion": "1"
+        }
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "record_type": "DialogResponses",
+  "editorid": "_SLSRT_SH_Ans3MK_02",
+  "parent": "_SLSRT_SH_Ans3MK",
+  "ops": [
+   {
+    "field_path": "Responses",
+    "op": "Add",
+    "compose": {
+     "type": "DialogResponse",
+     "fields": {
+      "Text": "Ha! Flashing her cunt at the fishmonger an hour ago, and now the whore gives orders.",
+      "Emotion": "Neutral",
+      "EmotionValue": "50",
+      "ResponseNumber": "1"
+     }
+    }
+   },
+   {
+    "field_path": "Responses",
+    "op": "Add",
+    "compose": {
+     "type": "DialogResponse",
+     "fields": {
+      "Text": "Take it and piss off. Next time you'll do that lap on your hands and knees.",
+      "Emotion": "Neutral",
+      "EmotionValue": "50",
+      "ResponseNumber": "2"
+     }
+    }
+   },
+   {
+    "field_path": "Flags.Flags",
+    "value": "Goodbye, Random"
+   },
+   {
+    "field_path": "PreviousDialog",
+    "value": "@_SLSRT_SH_Ans3MK_01"
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "compose": {
+     "type": "ConditionFloat",
+     "fields": {
+      "CompareOperator": "EqualTo",
+      "ComparisonValue": "1"
+     },
+     "sets": [
+      {
+       "path": "Data",
+       "compose": {
+        "type": "GetIsAliasRefConditionData",
+        "fields": {
+         "ReferenceAliasIndex": "0",
+         "RunOnType": "Subject"
+        }
+       }
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "compose": {
+     "type": "ConditionFloat",
+     "fields": {
+      "CompareOperator": "EqualTo",
+      "ComparisonValue": "0"
+     },
+     "sets": [
+      {
+       "path": "Data",
+       "compose": {
+        "type": "IsChildConditionData",
+        "fields": {
+         "RunOnType": "Subject"
+        }
+       }
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "VirtualMachineAdapter",
+    "compose": {
+     "type": "DialogResponsesAdapter",
+     "fields": {
+      "Version": "5",
+      "ObjectFormat": "2"
+     },
+     "sets": [
+      {
+       "path": "Scripts",
+       "verb": "Add",
+       "compose": {
+        "type": "ScriptEntry",
+        "fields": {
+         "Name": "_SLSRT_TIF_Shame",
+         "Flags": "Local"
+        },
+        "sets": [
+         {
+          "path": "Properties",
+          "verb": "Add",
+          "compose": {
+           "type": "ScriptIntProperty",
+           "fields": {
+            "Name": "Choice",
+            "Flags": "Edited",
+            "Data": "11"
+           }
+          }
+         }
+        ]
+       }
+      },
+      {
+       "path": "ScriptFragments.FileName",
+       "value": "_SLSRT_TIF_Shame"
+      },
+      {
+       "path": "ScriptFragments.ExtraBindDataVersion",
+       "value": "2"
+      },
+      {
+       "path": "ScriptFragments.OnEnd",
+       "compose": {
+        "type": "ScriptFragment",
+        "fields": {
+         "ScriptName": "_SLSRT_TIF_Shame",
+         "FragmentName": "Fragment_0",
+         "ExtraBindDataVersion": "1"
+        }
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "record_type": "DialogResponses",
+  "editorid": "_SLSRT_SH_DoneMK_01",
+  "parent": "_SLSRT_SH_DoneMK",
+  "ops": [
+   {
+    "field_path": "Responses",
+    "op": "Add",
+    "compose": {
+     "type": "DialogResponse",
+     "fields": {
+      "Text": "I heard them laughing from here. Tell me, whore, did you hang your head, or did you look at them while they stared at your cunt?",
+      "Emotion": "Neutral",
+      "EmotionValue": "50",
+      "ResponseNumber": "1"
+     }
+    }
+   },
+   {
+    "field_path": "Flags.Flags",
+    "value": "Random"
+   },
+   {
+    "field_path": "PreviousDialog",
+    "value": "0"
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "compose": {
+     "type": "ConditionFloat",
+     "fields": {
+      "CompareOperator": "EqualTo",
+      "ComparisonValue": "1"
+     },
+     "sets": [
+      {
+       "path": "Data",
+       "compose": {
+        "type": "GetIsAliasRefConditionData",
+        "fields": {
+         "ReferenceAliasIndex": "0",
+         "RunOnType": "Subject"
+        }
+       }
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "compose": {
+     "type": "ConditionFloat",
+     "fields": {
+      "CompareOperator": "EqualTo",
+      "ComparisonValue": "1"
+     },
+     "sets": [
+      {
+       "path": "Data",
+       "compose": {
+        "type": "GetGlobalValueConditionData",
+        "fields": {
+         "Global": "@_SLSRT_SH_Task",
+         "RunOnType": "Subject"
+        }
+       }
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "compose": {
+     "type": "ConditionFloat",
+     "fields": {
+      "CompareOperator": "EqualTo",
+      "ComparisonValue": "1"
+     },
+     "sets": [
+      {
+       "path": "Data",
+       "compose": {
+        "type": "GetGlobalValueConditionData",
+        "fields": {
+         "Global": "@_SLSRT_SH_Quiet",
+         "RunOnType": "Subject"
+        }
+       }
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "compose": {
+     "type": "ConditionFloat",
+     "fields": {
+      "CompareOperator": "EqualTo",
+      "ComparisonValue": "2"
+     },
+     "sets": [
+      {
+       "path": "Data",
+       "compose": {
+        "type": "GetGlobalValueConditionData",
+        "fields": {
+         "Global": "@_SLSRT_SH_Stage",
+         "RunOnType": "Subject"
+        }
+       }
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "compose": {
+     "type": "ConditionFloat",
+     "fields": {
+      "CompareOperator": "EqualTo",
+      "ComparisonValue": "0"
+     },
+     "sets": [
+      {
+       "path": "Data",
+       "compose": {
+        "type": "IsChildConditionData",
+        "fields": {
+         "RunOnType": "Subject"
+        }
+       }
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "LinkTo",
+    "op": "Add",
+    "value": "@_SLSRT_SH_Ans1MK"
+   },
+   {
+    "field_path": "LinkTo",
+    "op": "Add",
+    "value": "@_SLSRT_SH_Ans2MK"
+   },
+   {
+    "field_path": "LinkTo",
+    "op": "Add",
+    "value": "@_SLSRT_SH_Ans3MK"
+   }
+  ]
+ },
+ {
+  "record_type": "DialogResponses",
+  "editorid": "_SLSRT_SH_DoneMK_02",
+  "parent": "_SLSRT_SH_DoneMK",
+  "ops": [
+   {
+    "field_path": "Responses",
+    "op": "Add",
+    "compose": {
+     "type": "DialogResponse",
+     "fields": {
+      "Text": "So it was your fat arse they were whistling at. Go on, slut. How did it feel, being looked over like a cow at auction?",
+      "Emotion": "Neutral",
+      "EmotionValue": "50",
+      "ResponseNumber": "1"
+     }
+    }
+   },
+   {
+    "field_path": "Flags.Flags",
+    "value": "Random"
+   },
+   {
+    "field_path": "PreviousDialog",
+    "value": "@_SLSRT_SH_DoneMK_01"
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "compose": {
+     "type": "ConditionFloat",
+     "fields": {
+      "CompareOperator": "EqualTo",
+      "ComparisonValue": "1"
+     },
+     "sets": [
+      {
+       "path": "Data",
+       "compose": {
+        "type": "GetIsAliasRefConditionData",
+        "fields": {
+         "ReferenceAliasIndex": "0",
+         "RunOnType": "Subject"
+        }
+       }
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "compose": {
+     "type": "ConditionFloat",
+     "fields": {
+      "CompareOperator": "EqualTo",
+      "ComparisonValue": "1"
+     },
+     "sets": [
+      {
+       "path": "Data",
+       "compose": {
+        "type": "GetGlobalValueConditionData",
+        "fields": {
+         "Global": "@_SLSRT_SH_Task",
+         "RunOnType": "Subject"
+        }
+       }
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "compose": {
+     "type": "ConditionFloat",
+     "fields": {
+      "CompareOperator": "EqualTo",
+      "ComparisonValue": "1"
+     },
+     "sets": [
+      {
+       "path": "Data",
+       "compose": {
+        "type": "GetGlobalValueConditionData",
+        "fields": {
+         "Global": "@_SLSRT_SH_Quiet",
+         "RunOnType": "Subject"
+        }
+       }
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "compose": {
+     "type": "ConditionFloat",
+     "fields": {
+      "CompareOperator": "EqualTo",
+      "ComparisonValue": "2"
+     },
+     "sets": [
+      {
+       "path": "Data",
+       "compose": {
+        "type": "GetGlobalValueConditionData",
+        "fields": {
+         "Global": "@_SLSRT_SH_Stage",
+         "RunOnType": "Subject"
+        }
+       }
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "compose": {
+     "type": "ConditionFloat",
+     "fields": {
+      "CompareOperator": "EqualTo",
+      "ComparisonValue": "0"
+     },
+     "sets": [
+      {
+       "path": "Data",
+       "compose": {
+        "type": "IsChildConditionData",
+        "fields": {
+         "RunOnType": "Subject"
+        }
+       }
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "LinkTo",
+    "op": "Add",
+    "value": "@_SLSRT_SH_Ans1MK"
+   },
+   {
+    "field_path": "LinkTo",
+    "op": "Add",
+    "value": "@_SLSRT_SH_Ans2MK"
+   },
+   {
+    "field_path": "LinkTo",
+    "op": "Add",
+    "value": "@_SLSRT_SH_Ans3MK"
+   }
+  ]
+ },
+ {
+  "record_type": "DialogResponses",
+  "editorid": "_SLSRT_SH_LieMK_01",
+  "parent": "_SLSRT_SH_DoneMK",
+  "ops": [
+   {
+    "field_path": "Responses",
+    "op": "Add",
+    "compose": {
+     "type": "DialogResponse",
+     "fields": {
+      "Text": "Lying bitch. Nobody at the market's seen your cunt today, and they'd remember. Go and do it properly.",
+      "Emotion": "Neutral",
+      "EmotionValue": "50",
+      "ResponseNumber": "1"
+     }
+    }
+   },
+   {
+    "field_path": "Flags.Flags",
+    "value": "Goodbye, Random"
+   },
+   {
+    "field_path": "PreviousDialog",
+    "value": "@_SLSRT_SH_DoneMK_02"
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "compose": {
+     "type": "ConditionFloat",
+     "fields": {
+      "CompareOperator": "EqualTo",
+      "ComparisonValue": "1"
+     },
+     "sets": [
+      {
+       "path": "Data",
+       "compose": {
+        "type": "GetIsAliasRefConditionData",
+        "fields": {
+         "ReferenceAliasIndex": "0",
+         "RunOnType": "Subject"
+        }
+       }
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "compose": {
+     "type": "ConditionFloat",
+     "fields": {
+      "CompareOperator": "EqualTo",
+      "ComparisonValue": "1"
+     },
+     "sets": [
+      {
+       "path": "Data",
+       "compose": {
+        "type": "GetGlobalValueConditionData",
+        "fields": {
+         "Global": "@_SLSRT_SH_Task",
+         "RunOnType": "Subject"
+        }
+       }
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "compose": {
+     "type": "ConditionFloat",
+     "fields": {
+      "CompareOperator": "EqualTo",
+      "ComparisonValue": "1"
+     },
+     "sets": [
+      {
+       "path": "Data",
+       "compose": {
+        "type": "GetGlobalValueConditionData",
+        "fields": {
+         "Global": "@_SLSRT_SH_Quiet",
+         "RunOnType": "Subject"
+        }
+       }
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "compose": {
+     "type": "ConditionFloat",
+     "fields": {
+      "CompareOperator": "EqualTo",
+      "ComparisonValue": "1"
+     },
+     "sets": [
+      {
+       "path": "Data",
+       "compose": {
+        "type": "GetGlobalValueConditionData",
+        "fields": {
+         "Global": "@_SLSRT_SH_Stage",
+         "RunOnType": "Subject"
+        }
+       }
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "compose": {
+     "type": "ConditionFloat",
+     "fields": {
+      "CompareOperator": "EqualTo",
+      "ComparisonValue": "0"
+     },
+     "sets": [
+      {
+       "path": "Data",
+       "compose": {
+        "type": "IsChildConditionData",
+        "fields": {
+         "RunOnType": "Subject"
+        }
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "record_type": "DialogResponses",
+  "editorid": "_SLSRT_SH_LieMK_02",
+  "parent": "_SLSRT_SH_DoneMK",
+  "ops": [
+   {
+    "field_path": "Responses",
+    "op": "Add",
+    "compose": {
+     "type": "DialogResponse",
+     "fields": {
+      "Text": "Don't lie to me, you stupid whore. Get your tits out and get walking.",
+      "Emotion": "Neutral",
+      "EmotionValue": "50",
+      "ResponseNumber": "1"
+     }
+    }
+   },
+   {
+    "field_path": "Flags.Flags",
+    "value": "Goodbye, Random"
+   },
+   {
+    "field_path": "PreviousDialog",
+    "value": "@_SLSRT_SH_LieMK_01"
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "compose": {
+     "type": "ConditionFloat",
+     "fields": {
+      "CompareOperator": "EqualTo",
+      "ComparisonValue": "1"
+     },
+     "sets": [
+      {
+       "path": "Data",
+       "compose": {
+        "type": "GetIsAliasRefConditionData",
+        "fields": {
+         "ReferenceAliasIndex": "0",
+         "RunOnType": "Subject"
+        }
+       }
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "compose": {
+     "type": "ConditionFloat",
+     "fields": {
+      "CompareOperator": "EqualTo",
+      "ComparisonValue": "1"
+     },
+     "sets": [
+      {
+       "path": "Data",
+       "compose": {
+        "type": "GetGlobalValueConditionData",
+        "fields": {
+         "Global": "@_SLSRT_SH_Task",
+         "RunOnType": "Subject"
+        }
+       }
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "compose": {
+     "type": "ConditionFloat",
+     "fields": {
+      "CompareOperator": "EqualTo",
+      "ComparisonValue": "1"
+     },
+     "sets": [
+      {
+       "path": "Data",
+       "compose": {
+        "type": "GetGlobalValueConditionData",
+        "fields": {
+         "Global": "@_SLSRT_SH_Quiet",
+         "RunOnType": "Subject"
+        }
+       }
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "compose": {
+     "type": "ConditionFloat",
+     "fields": {
+      "CompareOperator": "EqualTo",
+      "ComparisonValue": "1"
+     },
+     "sets": [
+      {
+       "path": "Data",
+       "compose": {
+        "type": "GetGlobalValueConditionData",
+        "fields": {
+         "Global": "@_SLSRT_SH_Stage",
+         "RunOnType": "Subject"
+        }
+       }
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "compose": {
+     "type": "ConditionFloat",
+     "fields": {
+      "CompareOperator": "EqualTo",
+      "ComparisonValue": "0"
+     },
+     "sets": [
+      {
+       "path": "Data",
+       "compose": {
+        "type": "IsChildConditionData",
+        "fields": {
+         "RunOnType": "Subject"
+        }
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "record_type": "DialogTopic",
+  "editorid": "_SLSRT_SH_DoneSP",
+  "ops": [
+   {
+    "field_path": "Quest",
+    "value": "@_SLSRT_Shame"
+   },
+   {
+    "field_path": "Subtype",
+    "value": "Custom"
+   },
+   {
+    "field_path": "Category",
+    "value": "Topic"
+   },
+   {
+    "field_path": "Priority",
+    "value": "50"
+   },
+   {
+    "field_path": "Name",
+    "value": "It's done. I begged, and he beat my arse raw."
+   }
+  ]
+ },
+ {
+  "record_type": "DialogBranch",
+  "editorid": "_SLSRT_SH_DoneSPBranch",
+  "ops": [
+   {
+    "field_path": "Quest",
+    "value": "@_SLSRT_Shame"
+   },
+   {
+    "field_path": "Flags",
+    "value": "TopLevel"
+   },
+   {
+    "field_path": "StartingTopic",
+    "value": "@_SLSRT_SH_DoneSP"
+   }
+  ]
+ },
+ {
+  "record_type": "DialogTopic",
+  "editorid": "_SLSRT_SH_Ans1SP",
+  "ops": [
+   {
+    "field_path": "Quest",
+    "value": "@_SLSRT_Shame"
+   },
+   {
+    "field_path": "Subtype",
+    "value": "Custom"
+   },
+   {
+    "field_path": "Category",
+    "value": "Topic"
+   },
+   {
+    "field_path": "Priority",
+    "value": "50"
+   },
+   {
+    "field_path": "Branch",
+    "value": "@_SLSRT_SH_DoneSPBranch"
+   },
+   {
+    "field_path": "Name",
+    "value": "I thanked him. Everyone laughed at me."
+   }
+  ]
+ },
+ {
+  "record_type": "DialogResponses",
+  "editorid": "_SLSRT_SH_Ans1SP_01",
+  "parent": "_SLSRT_SH_Ans1SP",
+  "ops": [
+   {
+    "field_path": "Responses",
+    "op": "Add",
+    "compose": {
+     "type": "DialogResponse",
+     "fields": {
+      "Text": "Of course they laughed. You're the town joke, cunt. A joke with a red arse.",
+      "Emotion": "Neutral",
+      "EmotionValue": "50",
+      "ResponseNumber": "1"
+     }
+    }
+   },
+   {
+    "field_path": "Responses",
+    "op": "Add",
+    "compose": {
+     "type": "DialogResponse",
+     "fields": {
+      "Text": "Here, whore. Eat it standing up. You won't be sitting on that arse tonight.",
+      "Emotion": "Neutral",
+      "EmotionValue": "50",
+      "ResponseNumber": "2"
+     }
+    }
+   },
+   {
+    "field_path": "Flags.Flags",
+    "value": "Goodbye, Random"
+   },
+   {
+    "field_path": "PreviousDialog",
+    "value": "0"
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "compose": {
+     "type": "ConditionFloat",
+     "fields": {
+      "CompareOperator": "EqualTo",
+      "ComparisonValue": "1"
+     },
+     "sets": [
+      {
+       "path": "Data",
+       "compose": {
+        "type": "GetIsAliasRefConditionData",
+        "fields": {
+         "ReferenceAliasIndex": "0",
+         "RunOnType": "Subject"
+        }
+       }
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "compose": {
+     "type": "ConditionFloat",
+     "fields": {
+      "CompareOperator": "EqualTo",
+      "ComparisonValue": "0"
+     },
+     "sets": [
+      {
+       "path": "Data",
+       "compose": {
+        "type": "IsChildConditionData",
+        "fields": {
+         "RunOnType": "Subject"
+        }
+       }
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "compose": {
+     "type": "ConditionFloat",
+     "fields": {
+      "CompareOperator": "EqualTo",
+      "ComparisonValue": "0"
+     },
+     "sets": [
+      {
+       "path": "Data",
+       "compose": {
+        "type": "GetGlobalValueConditionData",
+        "fields": {
+         "Global": "@_SLSRT_SH_Want",
+         "RunOnType": "Subject"
+        }
+       }
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "VirtualMachineAdapter",
+    "compose": {
+     "type": "DialogResponsesAdapter",
+     "fields": {
+      "Version": "5",
+      "ObjectFormat": "2"
+     },
+     "sets": [
+      {
+       "path": "Scripts",
+       "verb": "Add",
+       "compose": {
+        "type": "ScriptEntry",
+        "fields": {
+         "Name": "_SLSRT_TIF_Shame",
+         "Flags": "Local"
+        },
+        "sets": [
+         {
+          "path": "Properties",
+          "verb": "Add",
+          "compose": {
+           "type": "ScriptIntProperty",
+           "fields": {
+            "Name": "Choice",
+            "Flags": "Edited",
+            "Data": "11"
+           }
+          }
+         }
+        ]
+       }
+      },
+      {
+       "path": "ScriptFragments.FileName",
+       "value": "_SLSRT_TIF_Shame"
+      },
+      {
+       "path": "ScriptFragments.ExtraBindDataVersion",
+       "value": "2"
+      },
+      {
+       "path": "ScriptFragments.OnEnd",
+       "compose": {
+        "type": "ScriptFragment",
+        "fields": {
+         "ScriptName": "_SLSRT_TIF_Shame",
+         "FragmentName": "Fragment_0",
+         "ExtraBindDataVersion": "1"
+        }
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "record_type": "DialogResponses",
+  "editorid": "_SLSRT_SH_Ans1SP_02",
+  "parent": "_SLSRT_SH_Ans1SP",
+  "ops": [
+   {
+    "field_path": "Responses",
+    "op": "Add",
+    "compose": {
+     "type": "DialogResponse",
+     "fields": {
+      "Text": "Of course they laughed. You're the town joke, cunt. A joke with a red arse.",
+      "Emotion": "Neutral",
+      "EmotionValue": "50",
+      "ResponseNumber": "1"
+     }
+    }
+   },
+   {
+    "field_path": "Responses",
+    "op": "Add",
+    "compose": {
+     "type": "DialogResponse",
+     "fields": {
+      "Text": "Take it and get out of my sight, slut, before I send you back for another round.",
+      "Emotion": "Neutral",
+      "EmotionValue": "50",
+      "ResponseNumber": "2"
+     }
+    }
+   },
+   {
+    "field_path": "Flags.Flags",
+    "value": "Goodbye, Random"
+   },
+   {
+    "field_path": "PreviousDialog",
+    "value": "@_SLSRT_SH_Ans1SP_01"
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "compose": {
+     "type": "ConditionFloat",
+     "fields": {
+      "CompareOperator": "EqualTo",
+      "ComparisonValue": "1"
+     },
+     "sets": [
+      {
+       "path": "Data",
+       "compose": {
+        "type": "GetIsAliasRefConditionData",
+        "fields": {
+         "ReferenceAliasIndex": "0",
+         "RunOnType": "Subject"
+        }
+       }
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "compose": {
+     "type": "ConditionFloat",
+     "fields": {
+      "CompareOperator": "EqualTo",
+      "ComparisonValue": "0"
+     },
+     "sets": [
+      {
+       "path": "Data",
+       "compose": {
+        "type": "IsChildConditionData",
+        "fields": {
+         "RunOnType": "Subject"
+        }
+       }
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "VirtualMachineAdapter",
+    "compose": {
+     "type": "DialogResponsesAdapter",
+     "fields": {
+      "Version": "5",
+      "ObjectFormat": "2"
+     },
+     "sets": [
+      {
+       "path": "Scripts",
+       "verb": "Add",
+       "compose": {
+        "type": "ScriptEntry",
+        "fields": {
+         "Name": "_SLSRT_TIF_Shame",
+         "Flags": "Local"
+        },
+        "sets": [
+         {
+          "path": "Properties",
+          "verb": "Add",
+          "compose": {
+           "type": "ScriptIntProperty",
+           "fields": {
+            "Name": "Choice",
+            "Flags": "Edited",
+            "Data": "11"
+           }
+          }
+         }
+        ]
+       }
+      },
+      {
+       "path": "ScriptFragments.FileName",
+       "value": "_SLSRT_TIF_Shame"
+      },
+      {
+       "path": "ScriptFragments.ExtraBindDataVersion",
+       "value": "2"
+      },
+      {
+       "path": "ScriptFragments.OnEnd",
+       "compose": {
+        "type": "ScriptFragment",
+        "fields": {
+         "ScriptName": "_SLSRT_TIF_Shame",
+         "FragmentName": "Fragment_0",
+         "ExtraBindDataVersion": "1"
+        }
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "record_type": "DialogTopic",
+  "editorid": "_SLSRT_SH_Ans2SP",
+  "ops": [
+   {
+    "field_path": "Quest",
+    "value": "@_SLSRT_Shame"
+   },
+   {
+    "field_path": "Subtype",
+    "value": "Custom"
+   },
+   {
+    "field_path": "Category",
+    "value": "Topic"
+   },
+   {
+    "field_path": "Priority",
+    "value": "50"
+   },
+   {
+    "field_path": "Branch",
+    "value": "@_SLSRT_SH_DoneSPBranch"
+   },
+   {
+    "field_path": "Name",
+    "value": "My cunt was soaked. I didn't want him to stop."
+   }
+  ]
+ },
+ {
+  "record_type": "DialogResponses",
+  "editorid": "_SLSRT_SH_Ans2SP_01",
+  "parent": "_SLSRT_SH_Ans2SP",
+  "ops": [
+   {
+    "field_path": "Responses",
+    "op": "Add",
+    "compose": {
+     "type": "DialogResponse",
+     "fields": {
+      "Text": "Beaten like a dog in the street and it makes you wet. You really are a hopeless slut.",
+      "Emotion": "Neutral",
+      "EmotionValue": "50",
+      "ResponseNumber": "1"
+     }
+    }
+   },
+   {
+    "field_path": "Responses",
+    "op": "Add",
+    "compose": {
+     "type": "DialogResponse",
+     "fields": {
+      "Text": "Here, whore. Eat it standing up. You won't be sitting on that arse tonight.",
+      "Emotion": "Neutral",
+      "EmotionValue": "50",
+      "ResponseNumber": "2"
+     }
+    }
+   },
+   {
+    "field_path": "Flags.Flags",
+    "value": "Goodbye, Random"
+   },
+   {
+    "field_path": "PreviousDialog",
+    "value": "0"
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "compose": {
+     "type": "ConditionFloat",
+     "fields": {
+      "CompareOperator": "EqualTo",
+      "ComparisonValue": "1"
+     },
+     "sets": [
+      {
+       "path": "Data",
+       "compose": {
+        "type": "GetIsAliasRefConditionData",
+        "fields": {
+         "ReferenceAliasIndex": "0",
+         "RunOnType": "Subject"
+        }
+       }
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "compose": {
+     "type": "ConditionFloat",
+     "fields": {
+      "CompareOperator": "EqualTo",
+      "ComparisonValue": "0"
+     },
+     "sets": [
+      {
+       "path": "Data",
+       "compose": {
+        "type": "IsChildConditionData",
+        "fields": {
+         "RunOnType": "Subject"
+        }
+       }
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "compose": {
+     "type": "ConditionFloat",
+     "fields": {
+      "CompareOperator": "EqualTo",
+      "ComparisonValue": "0"
+     },
+     "sets": [
+      {
+       "path": "Data",
+       "compose": {
+        "type": "GetGlobalValueConditionData",
+        "fields": {
+         "Global": "@_SLSRT_SH_Want",
+         "RunOnType": "Subject"
+        }
+       }
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "VirtualMachineAdapter",
+    "compose": {
+     "type": "DialogResponsesAdapter",
+     "fields": {
+      "Version": "5",
+      "ObjectFormat": "2"
+     },
+     "sets": [
+      {
+       "path": "Scripts",
+       "verb": "Add",
+       "compose": {
+        "type": "ScriptEntry",
+        "fields": {
+         "Name": "_SLSRT_TIF_Shame",
+         "Flags": "Local"
+        },
+        "sets": [
+         {
+          "path": "Properties",
+          "verb": "Add",
+          "compose": {
+           "type": "ScriptIntProperty",
+           "fields": {
+            "Name": "Choice",
+            "Flags": "Edited",
+            "Data": "11"
+           }
+          }
+         }
+        ]
+       }
+      },
+      {
+       "path": "ScriptFragments.FileName",
+       "value": "_SLSRT_TIF_Shame"
+      },
+      {
+       "path": "ScriptFragments.ExtraBindDataVersion",
+       "value": "2"
+      },
+      {
+       "path": "ScriptFragments.OnEnd",
+       "compose": {
+        "type": "ScriptFragment",
+        "fields": {
+         "ScriptName": "_SLSRT_TIF_Shame",
+         "FragmentName": "Fragment_0",
+         "ExtraBindDataVersion": "1"
+        }
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "record_type": "DialogResponses",
+  "editorid": "_SLSRT_SH_Ans2SP_02",
+  "parent": "_SLSRT_SH_Ans2SP",
+  "ops": [
+   {
+    "field_path": "Responses",
+    "op": "Add",
+    "compose": {
+     "type": "DialogResponse",
+     "fields": {
+      "Text": "Beaten like a dog in the street and it makes you wet. You really are a hopeless slut.",
+      "Emotion": "Neutral",
+      "EmotionValue": "50",
+      "ResponseNumber": "1"
+     }
+    }
+   },
+   {
+    "field_path": "Responses",
+    "op": "Add",
+    "compose": {
+     "type": "DialogResponse",
+     "fields": {
+      "Text": "Take it and get out of my sight, slut, before I send you back for another round.",
+      "Emotion": "Neutral",
+      "EmotionValue": "50",
+      "ResponseNumber": "2"
+     }
+    }
+   },
+   {
+    "field_path": "Flags.Flags",
+    "value": "Goodbye, Random"
+   },
+   {
+    "field_path": "PreviousDialog",
+    "value": "@_SLSRT_SH_Ans2SP_01"
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "compose": {
+     "type": "ConditionFloat",
+     "fields": {
+      "CompareOperator": "EqualTo",
+      "ComparisonValue": "1"
+     },
+     "sets": [
+      {
+       "path": "Data",
+       "compose": {
+        "type": "GetIsAliasRefConditionData",
+        "fields": {
+         "ReferenceAliasIndex": "0",
+         "RunOnType": "Subject"
+        }
+       }
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "compose": {
+     "type": "ConditionFloat",
+     "fields": {
+      "CompareOperator": "EqualTo",
+      "ComparisonValue": "0"
+     },
+     "sets": [
+      {
+       "path": "Data",
+       "compose": {
+        "type": "IsChildConditionData",
+        "fields": {
+         "RunOnType": "Subject"
+        }
+       }
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "VirtualMachineAdapter",
+    "compose": {
+     "type": "DialogResponsesAdapter",
+     "fields": {
+      "Version": "5",
+      "ObjectFormat": "2"
+     },
+     "sets": [
+      {
+       "path": "Scripts",
+       "verb": "Add",
+       "compose": {
+        "type": "ScriptEntry",
+        "fields": {
+         "Name": "_SLSRT_TIF_Shame",
+         "Flags": "Local"
+        },
+        "sets": [
+         {
+          "path": "Properties",
+          "verb": "Add",
+          "compose": {
+           "type": "ScriptIntProperty",
+           "fields": {
+            "Name": "Choice",
+            "Flags": "Edited",
+            "Data": "11"
+           }
+          }
+         }
+        ]
+       }
+      },
+      {
+       "path": "ScriptFragments.FileName",
+       "value": "_SLSRT_TIF_Shame"
+      },
+      {
+       "path": "ScriptFragments.ExtraBindDataVersion",
+       "value": "2"
+      },
+      {
+       "path": "ScriptFragments.OnEnd",
+       "compose": {
+        "type": "ScriptFragment",
+        "fields": {
+         "ScriptName": "_SLSRT_TIF_Shame",
+         "FragmentName": "Fragment_0",
+         "ExtraBindDataVersion": "1"
+        }
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "record_type": "DialogTopic",
+  "editorid": "_SLSRT_SH_Ans3SP",
+  "ops": [
+   {
+    "field_path": "Quest",
+    "value": "@_SLSRT_Shame"
+   },
+   {
+    "field_path": "Subtype",
+    "value": "Custom"
+   },
+   {
+    "field_path": "Category",
+    "value": "Topic"
+   },
+   {
+    "field_path": "Priority",
+    "value": "50"
+   },
+   {
+    "field_path": "Branch",
+    "value": "@_SLSRT_SH_DoneSPBranch"
+   },
+   {
+    "field_path": "Name",
+    "value": "My arse is on fire. Happy now, you bastard?"
+   }
+  ]
+ },
+ {
+  "record_type": "DialogResponses",
+  "editorid": "_SLSRT_SH_Ans3SP_01",
+  "parent": "_SLSRT_SH_Ans3SP",
+  "ops": [
+   {
+    "field_path": "Responses",
+    "op": "Add",
+    "compose": {
+     "type": "DialogResponse",
+     "fields": {
+      "Text": "Very. Think of me every time you park that sore arse, bitch.",
+      "Emotion": "Neutral",
+      "EmotionValue": "50",
+      "ResponseNumber": "1"
+     }
+    }
+   },
+   {
+    "field_path": "Responses",
+    "op": "Add",
+    "compose": {
+     "type": "DialogResponse",
+     "fields": {
+      "Text": "Here, whore. Eat it standing up. You won't be sitting on that arse tonight.",
+      "Emotion": "Neutral",
+      "EmotionValue": "50",
+      "ResponseNumber": "2"
+     }
+    }
+   },
+   {
+    "field_path": "Flags.Flags",
+    "value": "Goodbye, Random"
+   },
+   {
+    "field_path": "PreviousDialog",
+    "value": "0"
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "compose": {
+     "type": "ConditionFloat",
+     "fields": {
+      "CompareOperator": "EqualTo",
+      "ComparisonValue": "1"
+     },
+     "sets": [
+      {
+       "path": "Data",
+       "compose": {
+        "type": "GetIsAliasRefConditionData",
+        "fields": {
+         "ReferenceAliasIndex": "0",
+         "RunOnType": "Subject"
+        }
+       }
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "compose": {
+     "type": "ConditionFloat",
+     "fields": {
+      "CompareOperator": "EqualTo",
+      "ComparisonValue": "0"
+     },
+     "sets": [
+      {
+       "path": "Data",
+       "compose": {
+        "type": "IsChildConditionData",
+        "fields": {
+         "RunOnType": "Subject"
+        }
+       }
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "compose": {
+     "type": "ConditionFloat",
+     "fields": {
+      "CompareOperator": "EqualTo",
+      "ComparisonValue": "0"
+     },
+     "sets": [
+      {
+       "path": "Data",
+       "compose": {
+        "type": "GetGlobalValueConditionData",
+        "fields": {
+         "Global": "@_SLSRT_SH_Want",
+         "RunOnType": "Subject"
+        }
+       }
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "VirtualMachineAdapter",
+    "compose": {
+     "type": "DialogResponsesAdapter",
+     "fields": {
+      "Version": "5",
+      "ObjectFormat": "2"
+     },
+     "sets": [
+      {
+       "path": "Scripts",
+       "verb": "Add",
+       "compose": {
+        "type": "ScriptEntry",
+        "fields": {
+         "Name": "_SLSRT_TIF_Shame",
+         "Flags": "Local"
+        },
+        "sets": [
+         {
+          "path": "Properties",
+          "verb": "Add",
+          "compose": {
+           "type": "ScriptIntProperty",
+           "fields": {
+            "Name": "Choice",
+            "Flags": "Edited",
+            "Data": "11"
+           }
+          }
+         }
+        ]
+       }
+      },
+      {
+       "path": "ScriptFragments.FileName",
+       "value": "_SLSRT_TIF_Shame"
+      },
+      {
+       "path": "ScriptFragments.ExtraBindDataVersion",
+       "value": "2"
+      },
+      {
+       "path": "ScriptFragments.OnEnd",
+       "compose": {
+        "type": "ScriptFragment",
+        "fields": {
+         "ScriptName": "_SLSRT_TIF_Shame",
+         "FragmentName": "Fragment_0",
+         "ExtraBindDataVersion": "1"
+        }
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "record_type": "DialogResponses",
+  "editorid": "_SLSRT_SH_Ans3SP_02",
+  "parent": "_SLSRT_SH_Ans3SP",
+  "ops": [
+   {
+    "field_path": "Responses",
+    "op": "Add",
+    "compose": {
+     "type": "DialogResponse",
+     "fields": {
+      "Text": "Very. Think of me every time you park that sore arse, bitch.",
+      "Emotion": "Neutral",
+      "EmotionValue": "50",
+      "ResponseNumber": "1"
+     }
+    }
+   },
+   {
+    "field_path": "Responses",
+    "op": "Add",
+    "compose": {
+     "type": "DialogResponse",
+     "fields": {
+      "Text": "Take it and get out of my sight, slut, before I send you back for another round.",
+      "Emotion": "Neutral",
+      "EmotionValue": "50",
+      "ResponseNumber": "2"
+     }
+    }
+   },
+   {
+    "field_path": "Flags.Flags",
+    "value": "Goodbye, Random"
+   },
+   {
+    "field_path": "PreviousDialog",
+    "value": "@_SLSRT_SH_Ans3SP_01"
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "compose": {
+     "type": "ConditionFloat",
+     "fields": {
+      "CompareOperator": "EqualTo",
+      "ComparisonValue": "1"
+     },
+     "sets": [
+      {
+       "path": "Data",
+       "compose": {
+        "type": "GetIsAliasRefConditionData",
+        "fields": {
+         "ReferenceAliasIndex": "0",
+         "RunOnType": "Subject"
+        }
+       }
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "compose": {
+     "type": "ConditionFloat",
+     "fields": {
+      "CompareOperator": "EqualTo",
+      "ComparisonValue": "0"
+     },
+     "sets": [
+      {
+       "path": "Data",
+       "compose": {
+        "type": "IsChildConditionData",
+        "fields": {
+         "RunOnType": "Subject"
+        }
+       }
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "VirtualMachineAdapter",
+    "compose": {
+     "type": "DialogResponsesAdapter",
+     "fields": {
+      "Version": "5",
+      "ObjectFormat": "2"
+     },
+     "sets": [
+      {
+       "path": "Scripts",
+       "verb": "Add",
+       "compose": {
+        "type": "ScriptEntry",
+        "fields": {
+         "Name": "_SLSRT_TIF_Shame",
+         "Flags": "Local"
+        },
+        "sets": [
+         {
+          "path": "Properties",
+          "verb": "Add",
+          "compose": {
+           "type": "ScriptIntProperty",
+           "fields": {
+            "Name": "Choice",
+            "Flags": "Edited",
+            "Data": "11"
+           }
+          }
+         }
+        ]
+       }
+      },
+      {
+       "path": "ScriptFragments.FileName",
+       "value": "_SLSRT_TIF_Shame"
+      },
+      {
+       "path": "ScriptFragments.ExtraBindDataVersion",
+       "value": "2"
+      },
+      {
+       "path": "ScriptFragments.OnEnd",
+       "compose": {
+        "type": "ScriptFragment",
+        "fields": {
+         "ScriptName": "_SLSRT_TIF_Shame",
+         "FragmentName": "Fragment_0",
+         "ExtraBindDataVersion": "1"
+        }
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "record_type": "DialogResponses",
+  "editorid": "_SLSRT_SH_DoneSP_01",
+  "parent": "_SLSRT_SH_DoneSP",
+  "ops": [
+   {
+    "field_path": "Responses",
+    "op": "Add",
+    "compose": {
+     "type": "DialogResponse",
+     "fields": {
+      "Text": "Did he make you say please, slut? Turn around and lift those rags. I want to see his handprints.",
+      "Emotion": "Neutral",
+      "EmotionValue": "50",
+      "ResponseNumber": "1"
+     }
+    }
+   },
+   {
+    "field_path": "Flags.Flags",
+    "value": "Random"
+   },
+   {
+    "field_path": "PreviousDialog",
+    "value": "0"
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "compose": {
+     "type": "ConditionFloat",
+     "fields": {
+      "CompareOperator": "EqualTo",
+      "ComparisonValue": "1"
+     },
+     "sets": [
+      {
+       "path": "Data",
+       "compose": {
+        "type": "GetIsAliasRefConditionData",
+        "fields": {
+         "ReferenceAliasIndex": "0",
+         "RunOnType": "Subject"
+        }
+       }
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "compose": {
+     "type": "ConditionFloat",
+     "fields": {
+      "CompareOperator": "EqualTo",
+      "ComparisonValue": "2"
+     },
+     "sets": [
+      {
+       "path": "Data",
+       "compose": {
+        "type": "GetGlobalValueConditionData",
+        "fields": {
+         "Global": "@_SLSRT_SH_Task",
+         "RunOnType": "Subject"
+        }
+       }
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "compose": {
+     "type": "ConditionFloat",
+     "fields": {
+      "CompareOperator": "EqualTo",
+      "ComparisonValue": "1"
+     },
+     "sets": [
+      {
+       "path": "Data",
+       "compose": {
+        "type": "GetGlobalValueConditionData",
+        "fields": {
+         "Global": "@_SLSRT_SH_Quiet",
+         "RunOnType": "Subject"
+        }
+       }
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "compose": {
+     "type": "ConditionFloat",
+     "fields": {
+      "CompareOperator": "EqualTo",
+      "ComparisonValue": "2"
+     },
+     "sets": [
+      {
+       "path": "Data",
+       "compose": {
+        "type": "GetGlobalValueConditionData",
+        "fields": {
+         "Global": "@_SLSRT_SH_Stage",
+         "RunOnType": "Subject"
+        }
+       }
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "compose": {
+     "type": "ConditionFloat",
+     "fields": {
+      "CompareOperator": "EqualTo",
+      "ComparisonValue": "0"
+     },
+     "sets": [
+      {
+       "path": "Data",
+       "compose": {
+        "type": "IsChildConditionData",
+        "fields": {
+         "RunOnType": "Subject"
+        }
+       }
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "LinkTo",
+    "op": "Add",
+    "value": "@_SLSRT_SH_Ans1SP"
+   },
+   {
+    "field_path": "LinkTo",
+    "op": "Add",
+    "value": "@_SLSRT_SH_Ans2SP"
+   },
+   {
+    "field_path": "LinkTo",
+    "op": "Add",
+    "value": "@_SLSRT_SH_Ans3SP"
+   }
+  ]
+ },
+ {
+  "record_type": "DialogResponses",
+  "editorid": "_SLSRT_SH_DoneSP_02",
+  "parent": "_SLSRT_SH_DoneSP",
+  "ops": [
+   {
+    "field_path": "Responses",
+    "op": "Add",
+    "compose": {
+     "type": "DialogResponse",
+     "fields": {
+      "Text": "I could hear you squealing like a sow from here. And did you thank him, whore, like I told you?",
+      "Emotion": "Neutral",
+      "EmotionValue": "50",
+      "ResponseNumber": "1"
+     }
+    }
+   },
+   {
+    "field_path": "Flags.Flags",
+    "value": "Random"
+   },
+   {
+    "field_path": "PreviousDialog",
+    "value": "@_SLSRT_SH_DoneSP_01"
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "compose": {
+     "type": "ConditionFloat",
+     "fields": {
+      "CompareOperator": "EqualTo",
+      "ComparisonValue": "1"
+     },
+     "sets": [
+      {
+       "path": "Data",
+       "compose": {
+        "type": "GetIsAliasRefConditionData",
+        "fields": {
+         "ReferenceAliasIndex": "0",
+         "RunOnType": "Subject"
+        }
+       }
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "compose": {
+     "type": "ConditionFloat",
+     "fields": {
+      "CompareOperator": "EqualTo",
+      "ComparisonValue": "2"
+     },
+     "sets": [
+      {
+       "path": "Data",
+       "compose": {
+        "type": "GetGlobalValueConditionData",
+        "fields": {
+         "Global": "@_SLSRT_SH_Task",
+         "RunOnType": "Subject"
+        }
+       }
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "compose": {
+     "type": "ConditionFloat",
+     "fields": {
+      "CompareOperator": "EqualTo",
+      "ComparisonValue": "1"
+     },
+     "sets": [
+      {
+       "path": "Data",
+       "compose": {
+        "type": "GetGlobalValueConditionData",
+        "fields": {
+         "Global": "@_SLSRT_SH_Quiet",
+         "RunOnType": "Subject"
+        }
+       }
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "compose": {
+     "type": "ConditionFloat",
+     "fields": {
+      "CompareOperator": "EqualTo",
+      "ComparisonValue": "2"
+     },
+     "sets": [
+      {
+       "path": "Data",
+       "compose": {
+        "type": "GetGlobalValueConditionData",
+        "fields": {
+         "Global": "@_SLSRT_SH_Stage",
+         "RunOnType": "Subject"
+        }
+       }
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "compose": {
+     "type": "ConditionFloat",
+     "fields": {
+      "CompareOperator": "EqualTo",
+      "ComparisonValue": "0"
+     },
+     "sets": [
+      {
+       "path": "Data",
+       "compose": {
+        "type": "IsChildConditionData",
+        "fields": {
+         "RunOnType": "Subject"
+        }
+       }
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "LinkTo",
+    "op": "Add",
+    "value": "@_SLSRT_SH_Ans1SP"
+   },
+   {
+    "field_path": "LinkTo",
+    "op": "Add",
+    "value": "@_SLSRT_SH_Ans2SP"
+   },
+   {
+    "field_path": "LinkTo",
+    "op": "Add",
+    "value": "@_SLSRT_SH_Ans3SP"
+   }
+  ]
+ },
+ {
+  "record_type": "DialogResponses",
+  "editorid": "_SLSRT_SH_LieSP_01",
+  "parent": "_SLSRT_SH_DoneSP",
+  "ops": [
+   {
+    "field_path": "Responses",
+    "op": "Add",
+    "compose": {
+     "type": "DialogResponse",
+     "fields": {
+      "Text": "You're walking far too well for a whore who's had her arse beaten. Go and beg him, you lying cunt.",
+      "Emotion": "Neutral",
+      "EmotionValue": "50",
+      "ResponseNumber": "1"
+     }
+    }
+   },
+   {
+    "field_path": "Flags.Flags",
+    "value": "Goodbye, Random"
+   },
+   {
+    "field_path": "PreviousDialog",
+    "value": "@_SLSRT_SH_DoneSP_02"
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "compose": {
+     "type": "ConditionFloat",
+     "fields": {
+      "CompareOperator": "EqualTo",
+      "ComparisonValue": "1"
+     },
+     "sets": [
+      {
+       "path": "Data",
+       "compose": {
+        "type": "GetIsAliasRefConditionData",
+        "fields": {
+         "ReferenceAliasIndex": "0",
+         "RunOnType": "Subject"
+        }
+       }
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "compose": {
+     "type": "ConditionFloat",
+     "fields": {
+      "CompareOperator": "EqualTo",
+      "ComparisonValue": "2"
+     },
+     "sets": [
+      {
+       "path": "Data",
+       "compose": {
+        "type": "GetGlobalValueConditionData",
+        "fields": {
+         "Global": "@_SLSRT_SH_Task",
+         "RunOnType": "Subject"
+        }
+       }
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "compose": {
+     "type": "ConditionFloat",
+     "fields": {
+      "CompareOperator": "EqualTo",
+      "ComparisonValue": "1"
+     },
+     "sets": [
+      {
+       "path": "Data",
+       "compose": {
+        "type": "GetGlobalValueConditionData",
+        "fields": {
+         "Global": "@_SLSRT_SH_Quiet",
+         "RunOnType": "Subject"
+        }
+       }
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "compose": {
+     "type": "ConditionFloat",
+     "fields": {
+      "CompareOperator": "EqualTo",
+      "ComparisonValue": "1"
+     },
+     "sets": [
+      {
+       "path": "Data",
+       "compose": {
+        "type": "GetGlobalValueConditionData",
+        "fields": {
+         "Global": "@_SLSRT_SH_Stage",
+         "RunOnType": "Subject"
+        }
+       }
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "compose": {
+     "type": "ConditionFloat",
+     "fields": {
+      "CompareOperator": "EqualTo",
+      "ComparisonValue": "0"
+     },
+     "sets": [
+      {
+       "path": "Data",
+       "compose": {
+        "type": "IsChildConditionData",
+        "fields": {
+         "RunOnType": "Subject"
+        }
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "record_type": "DialogResponses",
+  "editorid": "_SLSRT_SH_LieSP_02",
+  "parent": "_SLSRT_SH_DoneSP",
+  "ops": [
+   {
+    "field_path": "Responses",
+    "op": "Add",
+    "compose": {
+     "type": "DialogResponse",
+     "fields": {
+      "Text": "Lying bitch. No guard's laid a hand on that fat arse. Go and get it beaten.",
+      "Emotion": "Neutral",
+      "EmotionValue": "50",
+      "ResponseNumber": "1"
+     }
+    }
+   },
+   {
+    "field_path": "Flags.Flags",
+    "value": "Goodbye, Random"
+   },
+   {
+    "field_path": "PreviousDialog",
+    "value": "@_SLSRT_SH_LieSP_01"
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "compose": {
+     "type": "ConditionFloat",
+     "fields": {
+      "CompareOperator": "EqualTo",
+      "ComparisonValue": "1"
+     },
+     "sets": [
+      {
+       "path": "Data",
+       "compose": {
+        "type": "GetIsAliasRefConditionData",
+        "fields": {
+         "ReferenceAliasIndex": "0",
+         "RunOnType": "Subject"
+        }
+       }
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "compose": {
+     "type": "ConditionFloat",
+     "fields": {
+      "CompareOperator": "EqualTo",
+      "ComparisonValue": "2"
+     },
+     "sets": [
+      {
+       "path": "Data",
+       "compose": {
+        "type": "GetGlobalValueConditionData",
+        "fields": {
+         "Global": "@_SLSRT_SH_Task",
+         "RunOnType": "Subject"
+        }
+       }
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "compose": {
+     "type": "ConditionFloat",
+     "fields": {
+      "CompareOperator": "EqualTo",
+      "ComparisonValue": "1"
+     },
+     "sets": [
+      {
+       "path": "Data",
+       "compose": {
+        "type": "GetGlobalValueConditionData",
+        "fields": {
+         "Global": "@_SLSRT_SH_Quiet",
+         "RunOnType": "Subject"
+        }
+       }
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "compose": {
+     "type": "ConditionFloat",
+     "fields": {
+      "CompareOperator": "EqualTo",
+      "ComparisonValue": "1"
+     },
+     "sets": [
+      {
+       "path": "Data",
+       "compose": {
+        "type": "GetGlobalValueConditionData",
+        "fields": {
+         "Global": "@_SLSRT_SH_Stage",
+         "RunOnType": "Subject"
+        }
+       }
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "compose": {
+     "type": "ConditionFloat",
+     "fields": {
+      "CompareOperator": "EqualTo",
+      "ComparisonValue": "0"
+     },
+     "sets": [
+      {
+       "path": "Data",
+       "compose": {
+        "type": "IsChildConditionData",
+        "fields": {
+         "RunOnType": "Subject"
+        }
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "record_type": "DialogTopic",
+  "editorid": "_SLSRT_SH_BegSP",
+  "ops": [
+   {
+    "field_path": "Quest",
+    "value": "@_SLSRT_Shame"
+   },
+   {
+    "field_path": "Subtype",
+    "value": "Custom"
+   },
+   {
+    "field_path": "Category",
+    "value": "Topic"
+   },
+   {
+    "field_path": "Priority",
+    "value": "50"
+   },
+   {
+    "field_path": "Name",
+    "value": "Guard... I need you to smack my arse."
+   }
+  ]
+ },
+ {
+  "record_type": "DialogBranch",
+  "editorid": "_SLSRT_SH_BegSPBranch",
+  "ops": [
+   {
+    "field_path": "Quest",
+    "value": "@_SLSRT_Shame"
+   },
+   {
+    "field_path": "Flags",
+    "value": "TopLevel"
+   },
+   {
+    "field_path": "StartingTopic",
+    "value": "@_SLSRT_SH_BegSP"
+   }
+  ]
+ },
+ {
+  "record_type": "DialogTopic",
+  "editorid": "_SLSRT_SH_Beg1SP",
+  "ops": [
+   {
+    "field_path": "Quest",
+    "value": "@_SLSRT_Shame"
+   },
+   {
+    "field_path": "Subtype",
+    "value": "Custom"
+   },
+   {
+    "field_path": "Category",
+    "value": "Topic"
+   },
+   {
+    "field_path": "Priority",
+    "value": "50"
+   },
+   {
+    "field_path": "Branch",
+    "value": "@_SLSRT_SH_BegSPBranch"
+   },
+   {
+    "field_path": "Name",
+    "value": "Please, sir. Beat my arse."
+   }
+  ]
+ },
+ {
+  "record_type": "DialogResponses",
+  "editorid": "_SLSRT_SH_Beg1SP_01",
+  "parent": "_SLSRT_SH_Beg1SP",
+  "ops": [
+   {
+    "field_path": "Responses",
+    "op": "Add",
+    "compose": {
+     "type": "DialogResponse",
+     "fields": {
+      "Text": "Well, since the whore said please. Arse out, and hold still.",
+      "Emotion": "Neutral",
+      "EmotionValue": "50",
+      "ResponseNumber": "1"
+     }
+    }
+   },
+   {
+    "field_path": "Flags.Flags",
+    "value": "Goodbye"
+   },
+   {
+    "field_path": "PreviousDialog",
+    "value": "0"
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "compose": {
+     "type": "ConditionFloat",
+     "fields": {
+      "CompareOperator": "EqualTo",
+      "ComparisonValue": "1"
+     },
+     "sets": [
+      {
+       "path": "Data",
+       "compose": {
+        "type": "IsGuardConditionData",
+        "fields": {
+         "RunOnType": "Subject"
+        }
+       }
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "compose": {
+     "type": "ConditionFloat",
+     "fields": {
+      "CompareOperator": "EqualTo",
+      "ComparisonValue": "0"
+     },
+     "sets": [
+      {
+       "path": "Data",
+       "compose": {
+        "type": "GetPlayerTeammateConditionData",
+        "fields": {
+         "RunOnType": "Subject"
+        }
+       }
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "compose": {
+     "type": "ConditionFloat",
+     "fields": {
+      "CompareOperator": "EqualTo",
+      "ComparisonValue": "0"
+     },
+     "sets": [
+      {
+       "path": "Data",
+       "compose": {
+        "type": "IsChildConditionData",
+        "fields": {
+         "RunOnType": "Subject"
+        }
+       }
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "VirtualMachineAdapter",
+    "compose": {
+     "type": "DialogResponsesAdapter",
+     "fields": {
+      "Version": "5",
+      "ObjectFormat": "2"
+     },
+     "sets": [
+      {
+       "path": "Scripts",
+       "verb": "Add",
+       "compose": {
+        "type": "ScriptEntry",
+        "fields": {
+         "Name": "_SLSRT_TIF_Shame",
+         "Flags": "Local"
+        },
+        "sets": [
+         {
+          "path": "Properties",
+          "verb": "Add",
+          "compose": {
+           "type": "ScriptIntProperty",
+           "fields": {
+            "Name": "Choice",
+            "Flags": "Edited",
+            "Data": "6"
+           }
+          }
+         }
+        ]
+       }
+      },
+      {
+       "path": "ScriptFragments.FileName",
+       "value": "_SLSRT_TIF_Shame"
+      },
+      {
+       "path": "ScriptFragments.ExtraBindDataVersion",
+       "value": "2"
+      },
+      {
+       "path": "ScriptFragments.OnEnd",
+       "compose": {
+        "type": "ScriptFragment",
+        "fields": {
+         "ScriptName": "_SLSRT_TIF_Shame",
+         "FragmentName": "Fragment_0",
+         "ExtraBindDataVersion": "1"
+        }
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "record_type": "DialogTopic",
+  "editorid": "_SLSRT_SH_Beg2SP",
+  "ops": [
+   {
+    "field_path": "Quest",
+    "value": "@_SLSRT_Shame"
+   },
+   {
+    "field_path": "Subtype",
+    "value": "Custom"
+   },
+   {
+    "field_path": "Category",
+    "value": "Topic"
+   },
+   {
+    "field_path": "Priority",
+    "value": "50"
+   },
+   {
+    "field_path": "Branch",
+    "value": "@_SLSRT_SH_BegSPBranch"
+   },
+   {
+    "field_path": "Name",
+    "value": "Please, sir. I'm a worthless slut and my arse needs beating."
+   }
+  ]
+ },
+ {
+  "record_type": "DialogResponses",
+  "editorid": "_SLSRT_SH_Beg2SP_01",
+  "parent": "_SLSRT_SH_Beg2SP",
+  "ops": [
+   {
+    "field_path": "Responses",
+    "op": "Add",
+    "compose": {
+     "type": "DialogResponse",
+     "fields": {
+      "Text": "Now there's a slut who knows what she is. Bend over and stick it out.",
+      "Emotion": "Neutral",
+      "EmotionValue": "50",
+      "ResponseNumber": "1"
+     }
+    }
+   },
+   {
+    "field_path": "Flags.Flags",
+    "value": "Goodbye"
+   },
+   {
+    "field_path": "PreviousDialog",
+    "value": "0"
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "compose": {
+     "type": "ConditionFloat",
+     "fields": {
+      "CompareOperator": "EqualTo",
+      "ComparisonValue": "1"
+     },
+     "sets": [
+      {
+       "path": "Data",
+       "compose": {
+        "type": "IsGuardConditionData",
+        "fields": {
+         "RunOnType": "Subject"
+        }
+       }
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "compose": {
+     "type": "ConditionFloat",
+     "fields": {
+      "CompareOperator": "EqualTo",
+      "ComparisonValue": "0"
+     },
+     "sets": [
+      {
+       "path": "Data",
+       "compose": {
+        "type": "GetPlayerTeammateConditionData",
+        "fields": {
+         "RunOnType": "Subject"
+        }
+       }
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "compose": {
+     "type": "ConditionFloat",
+     "fields": {
+      "CompareOperator": "EqualTo",
+      "ComparisonValue": "0"
+     },
+     "sets": [
+      {
+       "path": "Data",
+       "compose": {
+        "type": "IsChildConditionData",
+        "fields": {
+         "RunOnType": "Subject"
+        }
+       }
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "VirtualMachineAdapter",
+    "compose": {
+     "type": "DialogResponsesAdapter",
+     "fields": {
+      "Version": "5",
+      "ObjectFormat": "2"
+     },
+     "sets": [
+      {
+       "path": "Scripts",
+       "verb": "Add",
+       "compose": {
+        "type": "ScriptEntry",
+        "fields": {
+         "Name": "_SLSRT_TIF_Shame",
+         "Flags": "Local"
+        },
+        "sets": [
+         {
+          "path": "Properties",
+          "verb": "Add",
+          "compose": {
+           "type": "ScriptIntProperty",
+           "fields": {
+            "Name": "Choice",
+            "Flags": "Edited",
+            "Data": "4"
+           }
+          }
+         }
+        ]
+       }
+      },
+      {
+       "path": "ScriptFragments.FileName",
+       "value": "_SLSRT_TIF_Shame"
+      },
+      {
+       "path": "ScriptFragments.ExtraBindDataVersion",
+       "value": "2"
+      },
+      {
+       "path": "ScriptFragments.OnEnd",
+       "compose": {
+        "type": "ScriptFragment",
+        "fields": {
+         "ScriptName": "_SLSRT_TIF_Shame",
+         "FragmentName": "Fragment_0",
+         "ExtraBindDataVersion": "1"
+        }
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "record_type": "DialogTopic",
+  "editorid": "_SLSRT_SH_Beg3SP",
+  "ops": [
+   {
+    "field_path": "Quest",
+    "value": "@_SLSRT_Shame"
+   },
+   {
+    "field_path": "Subtype",
+    "value": "Custom"
+   },
+   {
+    "field_path": "Category",
+    "value": "Topic"
+   },
+   {
+    "field_path": "Priority",
+    "value": "50"
+   },
+   {
+    "field_path": "Branch",
+    "value": "@_SLSRT_SH_BegSPBranch"
+   },
+   {
+    "field_path": "Name",
+    "value": "You heard me. Or is your arm as limp as your cock?"
+   }
+  ]
+ },
+ {
+  "record_type": "DialogResponses",
+  "editorid": "_SLSRT_SH_Beg3SP_01",
+  "parent": "_SLSRT_SH_Beg3SP",
+  "ops": [
+   {
+    "field_path": "Responses",
+    "op": "Add",
+    "compose": {
+     "type": "DialogResponse",
+     "fields": {
+      "Text": "You mouthy little cunt. You won't sit for a week. Bend over!",
+      "Emotion": "Neutral",
+      "EmotionValue": "50",
+      "ResponseNumber": "1"
+     }
+    }
+   },
+   {
+    "field_path": "Flags.Flags",
+    "value": "Goodbye"
+   },
+   {
+    "field_path": "PreviousDialog",
+    "value": "0"
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "compose": {
+     "type": "ConditionFloat",
+     "fields": {
+      "CompareOperator": "EqualTo",
+      "ComparisonValue": "1"
+     },
+     "sets": [
+      {
+       "path": "Data",
+       "compose": {
+        "type": "IsGuardConditionData",
+        "fields": {
+         "RunOnType": "Subject"
+        }
+       }
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "compose": {
+     "type": "ConditionFloat",
+     "fields": {
+      "CompareOperator": "EqualTo",
+      "ComparisonValue": "0"
+     },
+     "sets": [
+      {
+       "path": "Data",
+       "compose": {
+        "type": "GetPlayerTeammateConditionData",
+        "fields": {
+         "RunOnType": "Subject"
+        }
+       }
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "compose": {
+     "type": "ConditionFloat",
+     "fields": {
+      "CompareOperator": "EqualTo",
+      "ComparisonValue": "0"
+     },
+     "sets": [
+      {
+       "path": "Data",
+       "compose": {
+        "type": "IsChildConditionData",
+        "fields": {
+         "RunOnType": "Subject"
+        }
+       }
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "VirtualMachineAdapter",
+    "compose": {
+     "type": "DialogResponsesAdapter",
+     "fields": {
+      "Version": "5",
+      "ObjectFormat": "2"
+     },
+     "sets": [
+      {
+       "path": "Scripts",
+       "verb": "Add",
+       "compose": {
+        "type": "ScriptEntry",
+        "fields": {
+         "Name": "_SLSRT_TIF_Shame",
+         "Flags": "Local"
+        },
+        "sets": [
+         {
+          "path": "Properties",
+          "verb": "Add",
+          "compose": {
+           "type": "ScriptIntProperty",
+           "fields": {
+            "Name": "Choice",
+            "Flags": "Edited",
+            "Data": "8"
+           }
+          }
+         }
+        ]
+       }
+      },
+      {
+       "path": "ScriptFragments.FileName",
+       "value": "_SLSRT_TIF_Shame"
+      },
+      {
+       "path": "ScriptFragments.ExtraBindDataVersion",
+       "value": "2"
+      },
+      {
+       "path": "ScriptFragments.OnEnd",
+       "compose": {
+        "type": "ScriptFragment",
+        "fields": {
+         "ScriptName": "_SLSRT_TIF_Shame",
+         "FragmentName": "Fragment_0",
+         "ExtraBindDataVersion": "1"
+        }
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "record_type": "DialogResponses",
+  "editorid": "_SLSRT_SH_BegSP_01",
+  "parent": "_SLSRT_SH_BegSP",
+  "ops": [
+   {
+    "field_path": "Responses",
+    "op": "Add",
+    "compose": {
+     "type": "DialogResponse",
+     "fields": {
+      "Text": "What was that, whore? Louder. The lads by the gate didn't hear what you want done to your arse.",
+      "Emotion": "Neutral",
+      "EmotionValue": "50",
+      "ResponseNumber": "1"
+     }
+    }
+   },
+   {
+    "field_path": "Flags.Flags",
+    "value": "Random"
+   },
+   {
+    "field_path": "PreviousDialog",
+    "value": "0"
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "compose": {
+     "type": "ConditionFloat",
+     "fields": {
+      "CompareOperator": "EqualTo",
+      "ComparisonValue": "1"
+     },
+     "sets": [
+      {
+       "path": "Data",
+       "compose": {
+        "type": "IsGuardConditionData",
+        "fields": {
+         "RunOnType": "Subject"
+        }
+       }
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "compose": {
+     "type": "ConditionFloat",
+     "fields": {
+      "CompareOperator": "EqualTo",
+      "ComparisonValue": "0"
+     },
+     "sets": [
+      {
+       "path": "Data",
+       "compose": {
+        "type": "GetPlayerTeammateConditionData",
+        "fields": {
+         "RunOnType": "Subject"
+        }
+       }
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "compose": {
+     "type": "ConditionFloat",
+     "fields": {
+      "CompareOperator": "EqualTo",
+      "ComparisonValue": "1"
+     },
+     "sets": [
+      {
+       "path": "Data",
+       "compose": {
+        "type": "GetGlobalValueConditionData",
+        "fields": {
+         "Global": "@_SLSRT_SH_GuardOk",
+         "RunOnType": "Subject"
+        }
+       }
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "compose": {
+     "type": "ConditionFloat",
+     "fields": {
+      "CompareOperator": "EqualTo",
+      "ComparisonValue": "0"
+     },
+     "sets": [
+      {
+       "path": "Data",
+       "compose": {
+        "type": "IsChildConditionData",
+        "fields": {
+         "RunOnType": "Subject"
+        }
+       }
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "LinkTo",
+    "op": "Add",
+    "value": "@_SLSRT_SH_Beg1SP"
+   },
+   {
+    "field_path": "LinkTo",
+    "op": "Add",
+    "value": "@_SLSRT_SH_Beg2SP"
+   },
+   {
+    "field_path": "LinkTo",
+    "op": "Add",
+    "value": "@_SLSRT_SH_Beg3SP"
+   }
+  ]
+ },
+ {
+  "record_type": "DialogResponses",
+  "editorid": "_SLSRT_SH_BegSP_02",
+  "parent": "_SLSRT_SH_BegSP",
+  "ops": [
+   {
+    "field_path": "Responses",
+    "op": "Add",
+    "compose": {
+     "type": "DialogResponse",
+     "fields": {
+      "Text": "You want me to do what to that fat arse? Say it again, slut. Properly this time.",
+      "Emotion": "Neutral",
+      "EmotionValue": "50",
+      "ResponseNumber": "1"
+     }
+    }
+   },
+   {
+    "field_path": "Flags.Flags",
+    "value": "Random"
+   },
+   {
+    "field_path": "PreviousDialog",
+    "value": "@_SLSRT_SH_BegSP_01"
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "compose": {
+     "type": "ConditionFloat",
+     "fields": {
+      "CompareOperator": "EqualTo",
+      "ComparisonValue": "1"
+     },
+     "sets": [
+      {
+       "path": "Data",
+       "compose": {
+        "type": "IsGuardConditionData",
+        "fields": {
+         "RunOnType": "Subject"
+        }
+       }
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "compose": {
+     "type": "ConditionFloat",
+     "fields": {
+      "CompareOperator": "EqualTo",
+      "ComparisonValue": "0"
+     },
+     "sets": [
+      {
+       "path": "Data",
+       "compose": {
+        "type": "GetPlayerTeammateConditionData",
+        "fields": {
+         "RunOnType": "Subject"
+        }
+       }
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "compose": {
+     "type": "ConditionFloat",
+     "fields": {
+      "CompareOperator": "EqualTo",
+      "ComparisonValue": "1"
+     },
+     "sets": [
+      {
+       "path": "Data",
+       "compose": {
+        "type": "GetGlobalValueConditionData",
+        "fields": {
+         "Global": "@_SLSRT_SH_GuardOk",
+         "RunOnType": "Subject"
+        }
+       }
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "compose": {
+     "type": "ConditionFloat",
+     "fields": {
+      "CompareOperator": "EqualTo",
+      "ComparisonValue": "0"
+     },
+     "sets": [
+      {
+       "path": "Data",
+       "compose": {
+        "type": "IsChildConditionData",
+        "fields": {
+         "RunOnType": "Subject"
+        }
+       }
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "LinkTo",
+    "op": "Add",
+    "value": "@_SLSRT_SH_Beg1SP"
+   },
+   {
+    "field_path": "LinkTo",
+    "op": "Add",
+    "value": "@_SLSRT_SH_Beg2SP"
+   },
+   {
+    "field_path": "LinkTo",
+    "op": "Add",
+    "value": "@_SLSRT_SH_Beg3SP"
+   }
+  ]
+ },
+ {
+  "record_type": "DialogResponses",
+  "editorid": "_SLSRT_SH_BegSP_03",
+  "parent": "_SLSRT_SH_BegSP",
+  "ops": [
+   {
+    "field_path": "Responses",
+    "op": "Add",
+    "compose": {
+     "type": "DialogResponse",
+     "fields": {
+      "Text": "Ha! Some bitch in heat, begging in the street. Go on, cunt, ask me again. And say please.",
+      "Emotion": "Neutral",
+      "EmotionValue": "50",
+      "ResponseNumber": "1"
+     }
+    }
+   },
+   {
+    "field_path": "Flags.Flags",
+    "value": "Random"
+   },
+   {
+    "field_path": "PreviousDialog",
+    "value": "@_SLSRT_SH_BegSP_02"
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "compose": {
+     "type": "ConditionFloat",
+     "fields": {
+      "CompareOperator": "EqualTo",
+      "ComparisonValue": "1"
+     },
+     "sets": [
+      {
+       "path": "Data",
+       "compose": {
+        "type": "IsGuardConditionData",
+        "fields": {
+         "RunOnType": "Subject"
+        }
+       }
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "compose": {
+     "type": "ConditionFloat",
+     "fields": {
+      "CompareOperator": "EqualTo",
+      "ComparisonValue": "0"
+     },
+     "sets": [
+      {
+       "path": "Data",
+       "compose": {
+        "type": "GetPlayerTeammateConditionData",
+        "fields": {
+         "RunOnType": "Subject"
+        }
+       }
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "compose": {
+     "type": "ConditionFloat",
+     "fields": {
+      "CompareOperator": "EqualTo",
+      "ComparisonValue": "1"
+     },
+     "sets": [
+      {
+       "path": "Data",
+       "compose": {
+        "type": "GetGlobalValueConditionData",
+        "fields": {
+         "Global": "@_SLSRT_SH_GuardOk",
+         "RunOnType": "Subject"
+        }
+       }
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "compose": {
+     "type": "ConditionFloat",
+     "fields": {
+      "CompareOperator": "EqualTo",
+      "ComparisonValue": "0"
+     },
+     "sets": [
+      {
+       "path": "Data",
+       "compose": {
+        "type": "IsChildConditionData",
+        "fields": {
+         "RunOnType": "Subject"
+        }
+       }
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "LinkTo",
+    "op": "Add",
+    "value": "@_SLSRT_SH_Beg1SP"
+   },
+   {
+    "field_path": "LinkTo",
+    "op": "Add",
+    "value": "@_SLSRT_SH_Beg2SP"
+   },
+   {
+    "field_path": "LinkTo",
+    "op": "Add",
+    "value": "@_SLSRT_SH_Beg3SP"
+   }
+  ]
+ },
+ {
+  "record_type": "DialogTopic",
+  "editorid": "_SLSRT_SH_ThxSP",
+  "ops": [
+   {
+    "field_path": "Quest",
+    "value": "@_SLSRT_Shame"
+   },
+   {
+    "field_path": "Subtype",
+    "value": "Custom"
+   },
+   {
+    "field_path": "Category",
+    "value": "Topic"
+   },
+   {
+    "field_path": "Priority",
+    "value": "50"
+   },
+   {
+    "field_path": "Name",
+    "value": "Thank you for beating my arse, sir."
+   }
+  ]
+ },
+ {
+  "record_type": "DialogBranch",
+  "editorid": "_SLSRT_SH_ThxSPBranch",
+  "ops": [
+   {
+    "field_path": "Quest",
+    "value": "@_SLSRT_Shame"
+   },
+   {
+    "field_path": "Flags",
+    "value": "TopLevel"
+   },
+   {
+    "field_path": "StartingTopic",
+    "value": "@_SLSRT_SH_ThxSP"
+   }
+  ]
+ },
+ {
+  "record_type": "DialogResponses",
+  "editorid": "_SLSRT_SH_ThxSP_01",
+  "parent": "_SLSRT_SH_ThxSP",
+  "ops": [
+   {
+    "field_path": "Responses",
+    "op": "Add",
+    "compose": {
+     "type": "DialogResponse",
+     "fields": {
+      "Text": "Any time, slut. Next time I'll have you bent over the barracks table.",
+      "Emotion": "Neutral",
+      "EmotionValue": "50",
+      "ResponseNumber": "1"
+     }
+    }
+   },
+   {
+    "field_path": "Flags.Flags",
+    "value": "Goodbye, Random"
+   },
+   {
+    "field_path": "PreviousDialog",
+    "value": "0"
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "compose": {
+     "type": "ConditionFloat",
+     "fields": {
+      "CompareOperator": "EqualTo",
+      "ComparisonValue": "1"
+     },
+     "sets": [
+      {
+       "path": "Data",
+       "compose": {
+        "type": "GetIsAliasRefConditionData",
+        "fields": {
+         "ReferenceAliasIndex": "2",
+         "RunOnType": "Subject"
+        }
+       }
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "compose": {
+     "type": "ConditionFloat",
+     "fields": {
+      "CompareOperator": "EqualTo",
+      "ComparisonValue": "3"
+     },
+     "sets": [
+      {
+       "path": "Data",
+       "compose": {
+        "type": "GetGlobalValueConditionData",
+        "fields": {
+         "Global": "@_SLSRT_SH_Stage",
+         "RunOnType": "Subject"
+        }
+       }
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "compose": {
+     "type": "ConditionFloat",
+     "fields": {
+      "CompareOperator": "EqualTo",
+      "ComparisonValue": "1"
+     },
+     "sets": [
+      {
+       "path": "Data",
+       "compose": {
+        "type": "GetGlobalValueConditionData",
+        "fields": {
+         "Global": "@_SLSRT_SH_Quiet",
+         "RunOnType": "Subject"
+        }
+       }
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "compose": {
+     "type": "ConditionFloat",
+     "fields": {
+      "CompareOperator": "EqualTo",
+      "ComparisonValue": "0"
+     },
+     "sets": [
+      {
+       "path": "Data",
+       "compose": {
+        "type": "IsChildConditionData",
+        "fields": {
+         "RunOnType": "Subject"
+        }
+       }
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "VirtualMachineAdapter",
+    "compose": {
+     "type": "DialogResponsesAdapter",
+     "fields": {
+      "Version": "5",
+      "ObjectFormat": "2"
+     },
+     "sets": [
+      {
+       "path": "Scripts",
+       "verb": "Add",
+       "compose": {
+        "type": "ScriptEntry",
+        "fields": {
+         "Name": "_SLSRT_TIF_Shame",
+         "Flags": "Local"
+        },
+        "sets": [
+         {
+          "path": "Properties",
+          "verb": "Add",
+          "compose": {
+           "type": "ScriptIntProperty",
+           "fields": {
+            "Name": "Choice",
+            "Flags": "Edited",
+            "Data": "10"
+           }
+          }
+         }
+        ]
+       }
+      },
+      {
+       "path": "ScriptFragments.FileName",
+       "value": "_SLSRT_TIF_Shame"
+      },
+      {
+       "path": "ScriptFragments.ExtraBindDataVersion",
+       "value": "2"
+      },
+      {
+       "path": "ScriptFragments.OnEnd",
+       "compose": {
+        "type": "ScriptFragment",
+        "fields": {
+         "ScriptName": "_SLSRT_TIF_Shame",
+         "FragmentName": "Fragment_0",
+         "ExtraBindDataVersion": "1"
+        }
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "record_type": "DialogResponses",
+  "editorid": "_SLSRT_SH_ThxSP_02",
+  "parent": "_SLSRT_SH_ThxSP",
+  "ops": [
+   {
+    "field_path": "Responses",
+    "op": "Add",
+    "compose": {
+     "type": "DialogResponse",
+     "fields": {
+      "Text": "Good whore. Now fuck off, and don't rub it. Let them all see my handprints.",
+      "Emotion": "Neutral",
+      "EmotionValue": "50",
+      "ResponseNumber": "1"
+     }
+    }
+   },
+   {
+    "field_path": "Flags.Flags",
+    "value": "Goodbye, Random"
+   },
+   {
+    "field_path": "PreviousDialog",
+    "value": "@_SLSRT_SH_ThxSP_01"
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "compose": {
+     "type": "ConditionFloat",
+     "fields": {
+      "CompareOperator": "EqualTo",
+      "ComparisonValue": "1"
+     },
+     "sets": [
+      {
+       "path": "Data",
+       "compose": {
+        "type": "GetIsAliasRefConditionData",
+        "fields": {
+         "ReferenceAliasIndex": "2",
+         "RunOnType": "Subject"
+        }
+       }
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "compose": {
+     "type": "ConditionFloat",
+     "fields": {
+      "CompareOperator": "EqualTo",
+      "ComparisonValue": "3"
+     },
+     "sets": [
+      {
+       "path": "Data",
+       "compose": {
+        "type": "GetGlobalValueConditionData",
+        "fields": {
+         "Global": "@_SLSRT_SH_Stage",
+         "RunOnType": "Subject"
+        }
+       }
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "compose": {
+     "type": "ConditionFloat",
+     "fields": {
+      "CompareOperator": "EqualTo",
+      "ComparisonValue": "1"
+     },
+     "sets": [
+      {
+       "path": "Data",
+       "compose": {
+        "type": "GetGlobalValueConditionData",
+        "fields": {
+         "Global": "@_SLSRT_SH_Quiet",
+         "RunOnType": "Subject"
+        }
+       }
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "compose": {
+     "type": "ConditionFloat",
+     "fields": {
+      "CompareOperator": "EqualTo",
+      "ComparisonValue": "0"
+     },
+     "sets": [
+      {
+       "path": "Data",
+       "compose": {
+        "type": "IsChildConditionData",
+        "fields": {
+         "RunOnType": "Subject"
+        }
+       }
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "VirtualMachineAdapter",
+    "compose": {
+     "type": "DialogResponsesAdapter",
+     "fields": {
+      "Version": "5",
+      "ObjectFormat": "2"
+     },
+     "sets": [
+      {
+       "path": "Scripts",
+       "verb": "Add",
+       "compose": {
+        "type": "ScriptEntry",
+        "fields": {
+         "Name": "_SLSRT_TIF_Shame",
+         "Flags": "Local"
+        },
+        "sets": [
+         {
+          "path": "Properties",
+          "verb": "Add",
+          "compose": {
+           "type": "ScriptIntProperty",
+           "fields": {
+            "Name": "Choice",
+            "Flags": "Edited",
+            "Data": "10"
+           }
+          }
+         }
+        ]
+       }
+      },
+      {
+       "path": "ScriptFragments.FileName",
+       "value": "_SLSRT_TIF_Shame"
+      },
+      {
+       "path": "ScriptFragments.ExtraBindDataVersion",
+       "value": "2"
+      },
+      {
+       "path": "ScriptFragments.OnEnd",
+       "compose": {
+        "type": "ScriptFragment",
+        "fields": {
+         "ScriptName": "_SLSRT_TIF_Shame",
+         "FragmentName": "Fragment_0",
+         "ExtraBindDataVersion": "1"
+        }
+       }
+      }
+     ]
+    }
+   }
+  ]
+ }
+]

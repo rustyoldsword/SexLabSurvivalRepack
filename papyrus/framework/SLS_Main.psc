@@ -1374,7 +1374,9 @@ Function UpdateBeggingDialogFactors(Actor akSpeaker)
 	Dnpc.Clear()
 	DnpcList = new Actor[5]
 	If Init.NpcWants == 13 ; Npc previously wanted player degradation
-		If Dnpc.GetReference() != akSpeaker ; If player accepted a new degradation deal, clear what the old npc wanted
+		; fixed 2026-12-30: Dnpc was cleared just above, so this was always true and a running deal was lost
+		Quest Deal = Game.GetFormFromFile(0x01FC2D, "SL Survival.esp") as Quest
+		If !Deal.IsRunning() || (Deal.GetAlias(1) as ReferenceAlias).GetReference() != akSpeaker ; If player accepted a new degradation deal, clear what the old npc wanted
 			StorageUtil.UnSetIntValue(akSpeaker, "SLS_Begging_NpcWants")
 			Init.NpcWants = -1
 		EndIf
